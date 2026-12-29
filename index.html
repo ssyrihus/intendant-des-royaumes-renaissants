@@ -79,7 +79,7 @@
 </section>
 <section id="prices" class="page" hidden>
 <div class="head"><div><div class="eyebrow">Échanges entre joueurs</div><h1>Prix et besoins</h1><p class="intro">Notez une observation locale ou partagez-la lorsque le service en ligne est configuré.</p></div></div>
-<div class="card panel"><h2 style="margin-bottom:14px">Ajouter une observation</h2>
+<div class="card panel"><h2 id="priceHeading" style="margin-bottom:14px">Ajouter une observation</h2>
 <form id="priceForm"><div class="fields">
 <label>Village<input id="priceVillage" required maxlength="70" placeholder="Saint-Lizier"></label>
 <label>Produit<input id="product" required maxlength="70" placeholder="Sac de blé"></label>
@@ -87,9 +87,9 @@
 <label>Prix unitaire (écus)<input id="unitPrice" type="number" min="0" max="999999" step=".01" required></label>
 <label>Quantité (facultative)<input id="quantity" type="number" min="1" max="999999" step="1"></label>
 <label>Observé le<input id="observed" type="date" required></label>
-</div><div class="actions"><button class="btn primary" value="local" name="saveMode">Enregistrer ici</button><button class="btn" value="share" name="saveMode" id="shareBtn" disabled>Partager en ligne</button></div></form>
+</div><div class="actions"><button class="btn primary" id="localPriceBtn" value="local" name="saveMode">Enregistrer ici</button><button class="btn" value="share" name="saveMode" id="shareBtn" disabled>Partager en ligne</button><button class="btn primary" value="edit" name="saveMode" id="updatePrice" hidden>Enregistrer les modifications</button><button class="btn" type="button" id="cancelPriceEdit" hidden>Annuler</button></div></form>
 <p class="notice" id="priceNotice" role="status"></p></div>
-<div class="card panel" style="margin-top:17px"><div class="sectionhead"><h2>Observations</h2><button class="btn" id="refresh" disabled>Actualiser en ligne</button></div><div id="priceTable"></div><p class="small" style="margin-top:10px">Les prix sont déclaratifs. Vérifiez le marché du jeu avant toute décision.</p></div>
+<div class="card panel" style="margin-top:17px"><div class="sectionhead"><h2>Observations</h2><button class="btn" id="refresh" disabled>Actualiser en ligne</button></div><div id="priceTable"></div><p class="small" style="margin-top:10px">Vous pouvez modifier ou supprimer les observations en ligne publiées depuis ce navigateur. Les prix sont déclaratifs. Vérifiez le marché du jeu avant toute décision.</p></div>
 </section>
 <section id="settings" class="page" hidden>
 <div class="head"><div><div class="eyebrow">Configuration</div><h1>Réglages</h1><p class="intro">Sauvegarde locale et connexion facultative au partage.</p></div></div>
@@ -146,9 +146,27 @@ list.forEach(s=>{let row=el("div",undefined,"row"),left=el("div");left.append(el
 const labels={besoin:"Besoin d’achat",rachat:"Rachat mairie",vente:"Vente"};
 function allPrices(){return [...data.prices,...onlinePrices].sort((a,b)=>b.observed.localeCompare(a.observed))}
 function priceRow(v){let r=el("div",undefined,"row"),l=el("div");l.append(el("strong",v.product),el("div",v.village+" · "+labels[v.kind]+" · "+v.observed,"sub"));r.append(l,el("strong",fmt(v.price)+" écus"));return r}
+let editingPriceId=null;
+function currentAuthor(){try{let part=session?.access_token?.split(".")[1];if(!part)return null;return JSON.parse(atob(part.replace(/-/g,"+").replace(/_/g,"/"))).sub||null}catch{return null}}
+function setPriceEdit(v){
+ editingPriceId=v?.id||null;
+ $("priceHeading").textContent=v?"Modifier l’observation en ligne":"Ajouter une observation";
+ $("localPriceBtn").hidden=$("shareBtn").hidden=!!v;
+ $("updatePrice").hidden=$("cancelPriceEdit").hidden=!v;
+ if(v){$("priceVillage").value=v.village;$("product").value=v.product;$("kind").value=v.kind;$("unitPrice").value=v.price;$("quantity").value=v.quantity??"";$("observed").value=v.observed;go("prices");$("priceHeading").scrollIntoView({behavior:"smooth",block:"start"});$("priceVillage").focus({preventScroll:true})}
+ else{$("priceForm").reset();$("observed").value=today();$("priceVillage").value=data.profile.village||""}
+}
+$("cancelPriceEdit").onclick=()=>{setPriceEdit(null);msg("priceNotice","Modification annulée.")};
+async function deleteOnlinePrice(v){
+ if(!confirm("Supprimer définitivement cette observation en ligne : "+v.product+" à "+v.village+" ?"))return;
+ try{let jwt=await token();let rows=await request("/rest/v1/observations?id=eq."+encodeURIComponent(v.id),{method:"DELETE",headers:{Authorization:"Bearer "+jwt,Prefer:"return=representation"}});if(!rows?.length)throw Error("Suppression refusée ou observation introuvable.");if(editingPriceId===v.id)setPriceEdit(null);onlinePrices=onlinePrices.filter(x=>x.id!==v.id);render();msg("priceNotice","Observation supprimée en ligne.");try{await refresh()}catch{}}catch(e){msg("priceNotice",e.message,true)}
+}
 function renderPrices(){let t=$("priceTable");t.replaceChildren();let list=allPrices();if(!list.length){t.append(emptyBox("Aucune observation","Les observations locales et partagées apparaîtront ici."));return}
-let table=el("table"),head=el("tr");["Produit / village","Type","Prix","Date","Source"].forEach(x=>head.append(el("th",x)));let th=el("thead");th.append(head);table.append(th);let body=el("tbody");
-list.forEach(v=>{let tr=el("tr");tr.append(el("td",v.product+" · "+v.village),el("td",labels[v.kind]),el("td",fmt(v.price)+" écus"+(v.quantity?" × "+v.quantity:"")),el("td",v.observed));let src=el("td",v.remote?"En ligne":"Local");if(!v.remote){src.append(el("br"),button("Retirer",()=>{data.prices=data.prices.filter(x=>x.id!==v.id);save()}))}tr.append(src);body.append(tr)});table.append(body);let wrap=el("div",undefined,"tablewrap");wrap.append(table);t.append(wrap)
+ let table=el("table"),head=el("tr");["Produit / village","Type","Prix","Date","Source"].forEach(x=>head.append(el("th",x)));let th=el("thead");th.append(head);table.append(th);let body=el("tbody");
+ list.forEach(v=>{let tr=el("tr");tr.append(el("td",v.product+" · "+v.village),el("td",labels[v.kind]),el("td",fmt(v.price)+" écus"+(v.quantity?" × "+v.quantity:"")),el("td",v.observed));let src=el("td",v.remote?"En ligne":"Local");
+ if(!v.remote){src.append(el("br"),button("Retirer",()=>{data.prices=data.prices.filter(x=>x.id!==v.id);save()}))}
+ else if(v.mine){src.append(el("br"),button("Modifier",()=>{setPriceEdit(v);msg("priceNotice","Modifiez les champs puis enregistrez.")}),button("Supprimer",()=>deleteOnlinePrice(v)))}
+ tr.append(src);body.append(tr)});table.append(body);let wrap=el("div",undefined,"tablewrap");wrap.append(table);t.append(wrap)
 }
 $("domainForm").onsubmit=e=>{e.preventDefault();data.profile={person:$("person").value.trim(),village:$("village").value.trim(),fortune:Number($("fortune").value),assets:$("assets").value.trim()};save();go("dashboard")};
 let editingId=null;
@@ -182,7 +200,7 @@ let entry={id:editingId||uid(),name:$("activity").value.trim(),type,revenue:+$("
 if(editingId)data.sims=data.sims.map(s=>s.id===editingId?entry:s);else data.sims.push(entry);
 cancelEdit();save();msg("simNotice","Simulation enregistrée · durée du cycle : "+durationLabel(entry)+".")};
 $("example").onclick=()=>{cancelEdit();$("simType").value="Production";durationSettings(true);$("activity").value="Pain (exemple fictif)";$("revenue").value=24;$("cost").value=17;$("certainty").value="estimated"};
-async function request(path,opts={}){if(!connected())throw Error("Connexion non configurée.");let headers={"apikey":config.key,"Content-Type":"application/json",...(opts.headers||{})};let res=await fetch(config.url+path,{...opts,headers});let raw=await res.text();let obj;try{obj=raw?JSON.parse(raw):null}catch{obj=null}if(!res.ok)throw Error(obj?.message||obj?.msg||"Erreur de connexion ("+res.status+").");return obj}
+async function request(path,opts={}){if(!connected())throw Error("Connexion non configurée.");let headers={"apikey":config.key,"Content-Type":"application/json",...(opts.headers||{})};let res=await fetch(config.url+path,{cache:"no-store",...opts,headers});let raw=await res.text();let obj;try{obj=raw?JSON.parse(raw):null}catch{obj=null}if(!res.ok)throw Error(obj?.message||obj?.msg||"Erreur de connexion ("+res.status+").");return obj}
 async function token(){
 if(session?.access_token && session.expires_at>Date.now()/1000+60)return session.access_token;
 let s;
@@ -190,10 +208,11 @@ if(session?.refresh_token)s=await request("/auth/v1/token?grant_type=refresh_tok
 else s=await request("/auth/v1/signup",{method:"POST",body:"{}"});
 if(!s?.access_token)throw Error("Connexion anonyme indisponible.");session={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600)};write(SESSION,session);return session.access_token
 }
-async function refresh(){let rows=await request("/rest/v1/observations?select=id,village,product,kind,price,quantity,observed&order=created_at.desc&limit=200");onlinePrices=rows.map(v=>({...v,remote:true}));render()}
+async function refresh(){let rows=await request("/rest/v1/observations?select=id,author_id,village,product,kind,price,quantity,observed&order=created_at.desc&limit=200");let author=currentAuthor();onlinePrices=rows.map(({author_id,...v})=>({...v,remote:true,mine:!!author&&author_id===author}));render()}
 $("refresh").onclick=async()=>{try{await refresh();msg("priceNotice","Observations en ligne actualisées.")}catch(e){msg("priceNotice",e.message,true)}};
 $("priceForm").onsubmit=async e=>{e.preventDefault();let v={id:uid(),village:$("priceVillage").value.trim(),product:$("product").value.trim(),kind:$("kind").value,price:+$("unitPrice").value,quantity:$("quantity").value?+$("quantity").value:null,observed:$("observed").value};
 if(!v.village||!v.product){msg("priceNotice","Renseignez le village et le produit.",true);return}
+if(e.submitter?.value==="edit"){if(!editingPriceId)return;try{let jwt=await token();let {id,...payload}=v;let rows=await request("/rest/v1/observations?id=eq."+encodeURIComponent(editingPriceId),{method:"PATCH",headers:{Authorization:"Bearer "+jwt,Prefer:"return=representation"},body:JSON.stringify(payload)});if(!rows?.length)throw Error("Modification refusée ou observation introuvable.");setPriceEdit(null);msg("priceNotice","Observation modifiée en ligne.");try{await refresh()}catch{msg("priceNotice","Modification enregistrée. Actualisez pour la voir.")}}catch(err){msg("priceNotice",err.message,true)}return}
 if(e.submitter?.value==="share"){try{let jwt=await token();let {id,...payload}=v;await request("/rest/v1/observations",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:JSON.stringify(payload)});msg("priceNotice","Observation partagée.");try{await refresh()}catch{msg("priceNotice","Observation partagée. Actualisez pour la voir.")}}catch(err){msg("priceNotice",err.message,true)}}
 else{data.prices.push(v);save();msg("priceNotice","Observation enregistrée sur cet appareil.")}
 };
