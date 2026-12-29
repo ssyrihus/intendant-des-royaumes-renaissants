@@ -87,7 +87,7 @@
 <label>Prix unitaire (écus)<input id="unitPrice" type="number" min="0" max="999999" step=".01" required></label>
 <label>Quantité (facultative)<input id="quantity" type="number" min="1" max="999999" step="1"></label>
 <label>Observé le<input id="observed" type="date" required></label>
-</div><div class="actions"><button class="btn primary" value="local" name="saveMode">Enregistrer ici</button><button class="btn" value="share" name="saveMode" id="shareBtn" disabled>Partager en ligne</button><button type="button" class="btn" id="cancelPriceEdit" hidden>Annuler la modification</button></div></form>
+</div><div class="actions"><button class="btn primary" value="local" name="saveMode">Enregistrer ici</button><button class="btn" value="share" name="saveMode" id="shareBtn" disabled>Partager en ligne</button></div></form>
 <p class="notice" id="priceNotice" role="status"></p></div>
 <div class="card panel" style="margin-top:17px"><div class="sectionhead"><h2>Observations</h2><button class="btn" id="refresh" disabled>Actualiser en ligne</button></div><div id="priceTable"></div><p class="small" style="margin-top:10px">Les prix sont déclaratifs. Vérifiez le marché du jeu avant toute décision.</p></div>
 </section>
@@ -146,12 +146,9 @@ function renderSims(list){let t=$("simTable");t.replaceChildren();if(!list.lengt
 const labels={besoin:"Besoin d’achat",rachat:"Rachat mairie",vente:"Vente"};
 function allPrices(){return [...data.prices,...onlinePrices].sort((a,b)=>b.observed.localeCompare(a.observed))}
 function priceRow(v){let r=el("div",undefined,"row"),l=el("div");l.append(el("strong",v.product),el("div",v.village+" · "+labels[v.kind]+" · "+v.observed,"sub"));r.append(l,el("strong",fmt(v.price)+" écus"));return r}
-let editingPriceId=null, editingPriceRemote=false;
-function cancelPriceEdit(){editingPriceId=null;editingPriceRemote=false;$("priceForm").reset();$("observed").value=today();$("shareBtn").textContent="Partager en ligne";$("shareBtn").value="share";$("cancelPriceEdit").hidden=true;msg("priceNotice","")}
-function editPrice(v){editingPriceId=v.id;editingPriceRemote=!!v.remote;$("priceVillage").value=v.village;$("product").value=v.product;$("kind").value=v.kind;$("unitPrice").value=v.price;$("quantity").value=v.quantity??"";$("observed").value=v.observed;$("shareBtn").textContent=v.remote?"Enregistrer la modification":"Enregistrer ici";$("shareBtn").value=v.remote?"update":"local";$("cancelPriceEdit").hidden=false;msg("priceNotice",v.remote?"Modification d’une observation partagée : elle sera visible par tous.":"Modification d’une observation locale.");$("product").focus()}
 function renderPrices(){let t=$("priceTable");t.replaceChildren();let list=allPrices();if(!list.length){t.append(emptyBox("Aucune observation","Les observations locales et partagées apparaîtront ici."));return}
- let table=el("table"),head=el("tr");["Produit / village","Type","Prix","Date","Source et actions"].forEach(x=>head.append(el("th",x)));let th=el("thead");th.append(head);table.append(th);let body=el("tbody");
- list.forEach(v=>{let tr=el("tr");tr.append(el("td",v.product+" · "+v.village),el("td",labels[v.kind]),el("td",fmt(v.price)+" écus"+(v.quantity?" × "+v.quantity:"")),el("td",v.observed));let src=el("td",v.remote?"En ligne":"Local");src.append(el("br"),button("Modifier",()=>editPrice(v)),button("Supprimer",async()=>{if(!confirm("Supprimer cette observation ? Cette action est définitive."))return;if(v.remote){try{let jwt=await token();await request("/rest/v1/observations?id=eq."+encodeURIComponent(v.id),{method:"DELETE",headers:{Authorization:"Bearer "+jwt}});onlinePrices=onlinePrices.filter(x=>x.id!==v.id);if(editingPriceId===v.id)cancelPriceEdit();render();msg("priceNotice","Observation supprimée.")}catch(err){msg("priceNotice",err.message,true)}}else{data.prices=data.prices.filter(x=>x.id!==v.id);if(editingPriceId===v.id)cancelPriceEdit();save();msg("priceNotice","Observation locale supprimée.")}}));tr.append(src);body.append(tr)});table.append(body);let wrap=el("div",undefined,"tablewrap");wrap.append(table);t.append(wrap)
+ let table=el("table"),head=el("tr");["Produit / village","Type","Prix","Date","Source"].forEach(x=>head.append(el("th",x)));let th=el("thead");th.append(head);table.append(th);let body=el("tbody");
+ list.forEach(v=>{let tr=el("tr");tr.append(el("td",v.product+" · "+v.village),el("td",labels[v.kind]),el("td",fmt(v.price)+" écus"+(v.quantity?" × "+v.quantity:"")),el("td",v.observed));let src=el("td",v.remote?"En ligne":"Local");if(!v.remote){src.append(el("br"),button("Retirer",()=>{data.prices=data.prices.filter(x=>x.id!==v.id);save()}))}tr.append(src);body.append(tr)});table.append(body);let wrap=el("div",undefined,"tablewrap");wrap.append(table);t.append(wrap)
 }
 $("domainForm").onsubmit=e=>{e.preventDefault();data.profile={person:$("person").value.trim(),village:$("village").value.trim(),fortune:Number($("fortune").value),assets:$("assets").value.trim()};save();go("dashboard")};
 let editingId=null;
@@ -195,12 +192,9 @@ async function token(){
 }
 async function refresh(){let rows=await request("/rest/v1/observations?select=id,village,product,kind,price,quantity,observed&order=created_at.desc&limit=200");onlinePrices=rows.map(v=>({...v,remote:true}));render()}
 $("refresh").onclick=async()=>{try{await refresh();msg("priceNotice","Observations en ligne actualisées.")}catch(e){msg("priceNotice",e.message,true)}};
-$("cancelPriceEdit").onclick=cancelPriceEdit;
-$("priceForm").onsubmit=async e=>{e.preventDefault();let v={id:editingPriceId||uid(),village:$("priceVillage").value.trim(),product:$("product").value.trim(),kind:$("kind").value,price:+$("unitPrice").value,quantity:$("quantity").value?+$("quantity").value:null,observed:$("observed").value};
+$("priceForm").onsubmit=async e=>{e.preventDefault();let v={id:uid(),village:$("priceVillage").value.trim(),product:$("product").value.trim(),kind:$("kind").value,price:+$("unitPrice").value,quantity:$("quantity").value?+$("quantity").value:null,observed:$("observed").value};
  if(!v.village||!v.product){msg("priceNotice","Renseignez le village et le produit.",true);return}
- if(editingPriceRemote){try{let jwt=await token();let {id,...payload}=v;await request("/rest/v1/observations?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Authorization:"Bearer "+jwt,"Prefer":"return=minimal"},body:JSON.stringify(payload)});cancelPriceEdit();await refresh();msg("priceNotice","Observation modifiée. La modification est partagée avec tous les utilisateurs.")}catch(err){msg("priceNotice",err.message,true)}}
- else if(editingPriceId){data.prices=data.prices.map(x=>x.id===v.id?v:x);cancelPriceEdit();save();msg("priceNotice","Observation locale modifiée.")}
- else if(e.submitter?.value==="share"){try{let jwt=await token();let {id,...payload}=v;await request("/rest/v1/observations",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:JSON.stringify(payload)});msg("priceNotice","Observation partagée.");try{await refresh()}catch{msg("priceNotice","Observation partagée. Actualisez pour la voir.")}}catch(err){msg("priceNotice",err.message,true)}}
+ if(e.submitter?.value==="share"){try{let jwt=await token();let {id,...payload}=v;await request("/rest/v1/observations",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:JSON.stringify(payload)});msg("priceNotice","Observation partagée.");try{await refresh()}catch{msg("priceNotice","Observation partagée. Actualisez pour la voir.")}}catch(err){msg("priceNotice",err.message,true)}}
  else{data.prices.push(v);save();msg("priceNotice","Observation enregistrée sur cet appareil.")}
 };
 function fillConfig(){$("projectUrl").value=config?.url||"";$("publicKey").value=config?.key||""}
