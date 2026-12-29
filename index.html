@@ -84,7 +84,7 @@
 <form id="priceForm"><div class="fields">
 <label>Village<input id="priceVillage" required maxlength="70" placeholder="Saint-Lizier"></label>
 <label>Produit<input id="product" required maxlength="70" placeholder="Sac de blé"></label>
-<label>Type<select id="kind"><option value="besoin">Besoin d’achat</option><option value="rachat">Rachat mairie</option><option value="vente">Prix de vente</option></select></label>
+<label>Type<select id="kind" required><option value="" disabled hidden>Choisir un type</option><option value="vente" selected>Prix de vente</option><option value="rachat">Rachat mairie</option></select></label>
 <label>Prix unitaire (écus)<input id="unitPrice" type="number" min="0" max="999999" step=".01" required></label>
 <label>Quantité (facultative)<input id="quantity" type="number" min="1" max="999999" step="1"></label>
 <label>Observé le<input id="observed" type="date" required></label>
@@ -145,7 +145,7 @@ renderSims(ranked);renderPrices();
 }
 function renderSims(list){let t=$("simTable");t.replaceChildren();if(!list.length){t.append(emptyBox("Comparatif vide","Vos activités apparaîtront ici."));return}
 list.forEach(s=>{let row=el("div",undefined,"row"),left=el("div");left.append(el("strong",s.name),el("div","Durée du cycle : "+durationLabel(s),"sub"),el("div",s.type+" · "+(s.certainty==="confirmed"?"Revenu confirmé":"Revenu estimé"),"sub"));let right=el("div");right.style.textAlign="right";let gain=hourlyGain(s);right.append(el("strong",fmt(gain)+" écus/h",gain<0?"negative":"positive"),el("div",fmt(s.revenue-s.cost)+" écus / cycle","sub"),button("Modifier",()=>editSim(s)),button("Retirer",()=>{data.sims=data.sims.filter(x=>x.id!==s.id);if(editingId===s.id)cancelEdit();save()}));row.append(left,right);t.append(row)})}
-const labels={besoin:"Besoin d’achat",rachat:"Rachat mairie",vente:"Vente"};
+const labels={besoin:"Besoin d’achat",rachat:"Rachat mairie",vente:"Prix de vente"};
 function allPrices(){return [...data.prices,...onlinePrices].sort((a,b)=>b.observed.localeCompare(a.observed))}
 function priceRow(v){let r=el("div",undefined,"row"),l=el("div");l.append(el("strong",v.product),el("div",v.village+" · "+labels[v.kind]+" · "+displayDate(v.observed),"sub"));r.append(l,el("strong",fmt(v.price)+" écus"));return r}
 let editingPriceId=null;
@@ -155,7 +155,7 @@ function setPriceEdit(v){
  $("priceHeading").textContent=v?"Modifier l’observation en ligne":"Ajouter une observation";
  $("shareBtn").hidden=!!v;
  $("updatePrice").hidden=$("cancelPriceEdit").hidden=!v;
- if(v){$("priceVillage").value=v.village;$("product").value=v.product;$("kind").value=v.kind;$("unitPrice").value=v.price;$("quantity").value=v.quantity??"";$("observed").value=v.observed;go("prices");$("priceHeading").scrollIntoView({behavior:"smooth",block:"start"});$("priceVillage").focus({preventScroll:true})}
+ if(v){$("priceVillage").value=v.village;$("product").value=v.product;$("kind").value=["vente","rachat"].includes(v.kind)?v.kind:"";$("unitPrice").value=v.price;$("quantity").value=v.quantity??"";$("observed").value=v.observed;go("prices");$("priceHeading").scrollIntoView({behavior:"smooth",block:"start"});$("priceVillage").focus({preventScroll:true})}
  else{$("priceForm").reset();$("observed").value=today();$("priceVillage").value=data.profile.village||""}
 }
 $("cancelPriceEdit").onclick=()=>{setPriceEdit(null);msg("priceNotice","Modification annulée.")};
@@ -225,6 +225,7 @@ async function refresh(){let rows=[],offset=0;while(true){let page=await request
 $("refresh").onclick=async()=>{try{await refresh();msg("priceNotice","Observations en ligne actualisées.")}catch(e){msg("priceNotice",e.message,true)}};
 $("priceForm").onsubmit=async e=>{e.preventDefault();let v={village:$("priceVillage").value.trim(),product:$("product").value.trim(),kind:$("kind").value,price:+$("unitPrice").value,quantity:$("quantity").value?+$("quantity").value:null,observed:$("observed").value};
 if(!v.village||!v.product){msg("priceNotice","Renseignez le village et le produit.",true);return}
+if(!["vente","rachat"].includes(v.kind)){msg("priceNotice","Choisissez Prix de vente ou Rachat mairie.",true);return}
 if(!connected()){msg("priceNotice","La connexion en ligne est indisponible.",true);return}
 let editing=editingPriceId;$("shareBtn").disabled=$("updatePrice").disabled=true;
 try{let jwt=await token();if(editing){let rows=await request("/rest/v1/observations?id=eq."+encodeURIComponent(editing),{method:"PATCH",headers:{Authorization:"Bearer "+jwt,Prefer:"return=representation"},body:JSON.stringify(v)});if(!rows?.length)throw Error("Modification refusée ou observation introuvable.")}
