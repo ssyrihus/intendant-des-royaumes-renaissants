@@ -99,13 +99,8 @@
 <div class="card panel" style="margin-top:17px"><div class="sectionhead"><h2>Observations</h2><button class="btn" id="refresh" disabled>Actualiser en ligne</button></div><details class="village-filter" open><summary id="villageSummary">Villages affichés</summary><div class="actions"><button class="btn" type="button" id="allVillages">Tout sélectionner</button><button class="btn" type="button" id="noVillages">Tout désélectionner</button></div><div id="villageOptions" class="village-options" role="group" aria-label="Sélection des villages"></div></details><div style="margin:0 0 16px;max-width:440px"><div class="product-picker"><label>Rechercher un produit<input id="productSearch"  placeholder="Ex. miche de pain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="filterSuggestions"></label><div id="filterSuggestions" class="product-suggestions" role="listbox" hidden></div></div><p class="small" style="margin:5px 0 9px">Choisissez une proposition pour appliquer le filtre.</p><label>Produits à afficher<select id="productFilter"><option value="">Tous les produits</option></select></label><p class="small" style="margin-top:5px">Catalogue indicatif du <a href="https://wiki.renaissancekingdoms.com/fr/Objet" target="_blank" rel="noopener noreferrer">wiki officiel</a>. Les produits saisis librement restent disponibles.</p></div><div id="priceTable"></div><p class="small" style="margin-top:10px">Vous pouvez modifier ou supprimer les observations en ligne publiées depuis ce navigateur. Les prix sont déclaratifs. Vérifiez le marché du jeu avant toute décision.</p></div>
 </section>
 <section id="settings" class="page" hidden>
-<div class="head"><div><div class="eyebrow">Configuration</div><h1>Réglages</h1><p class="intro">Sauvegarde locale et connexion facultative au partage.</p></div></div>
-<div class="card panel"><h2>Partage en ligne</h2><p class="intro">Connectez un projet Supabase préparé avec le fichier schema.sql fourni. Utilisez uniquement la clé publique « publishable ».</p>
-<form id="configForm" style="margin-top:16px"><label>URL du projet Supabase<input id="projectUrl" type="url" placeholder="https://votre-projet.supabase.co"></label>
-<label>Clé publique<input id="publicKey" type="password" autocomplete="off" placeholder="sb_publishable_…"></label>
-<div class="actions"><button class="btn primary">Enregistrer la connexion</button><button type="button" class="btn" id="disconnect">Déconnecter</button></div></form><p id="configNotice" class="notice" role="status"></p>
-<p class="small">Pour les joueurs, l’administrateur peut inscrire cette configuration dans le fichier index.html avant publication. Ne saisissez jamais une clé secrète ou service_role.</p></div>
-<div class="card panel" style="margin-top:17px"><h2>Sauvegarde personnelle</h2><p class="intro">Exportez vos données locales pour les conserver ou les transférer vers un autre appareil. La connexion et les jetons ne sont pas exportés.</p>
+<div class="head"><div><div class="eyebrow">Configuration</div><h1>Réglages</h1><p class="intro">Exportez ou importez vos données personnelles.</p></div></div>
+<div class="card panel"><h2>Sauvegarde personnelle</h2><p class="intro">Exportez vos données locales pour les conserver ou les transférer vers un autre appareil. La connexion et les jetons ne sont pas exportés.</p>
 <div class="actions"><button class="btn" id="export">Exporter</button><label class="btn filelabel">Importer<input id="import" type="file" accept=".json,application/json"></label></div><p class="notice" id="backupNotice" role="status"></p></div>
 </section>
 </main></div>
@@ -114,10 +109,10 @@
 const PUBLIC_CONFIG = {url:"https://xywlcqnqufzspyfwawes.supabase.co",key:"sb_publishable_Yn0b40o6yR5Ig0KOSyqW-g_8SFhyZTJ"};
 const $=id=>document.getElementById(id);
 const empty=()=>({profile:{person:"",village:"",fortune:0,assets:""},sims:[],prices:[]});
-const STORE="intendant-data-v1", CONFIG="intendant-config-v1", SESSION="intendant-session-v1";
+const STORE="intendant-data-v1", SESSION="intendant-session-v1";
 function read(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{alert("Le navigateur ne permet pas la sauvegarde locale. Exportez vos données avant de fermer.")}}
-let data=read(STORE,empty()), config=read(CONFIG,PUBLIC_CONFIG), session=read(SESSION,null), onlinePrices=[];
+let data=read(STORE,empty()), config=PUBLIC_CONFIG, session=read(SESSION,null), onlinePrices=[];
 if(!data.profile||!Array.isArray(data.sims)||!Array.isArray(data.prices))data=empty();
 const fmt=n=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:2});
 const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -274,12 +269,9 @@ else await request("/rest/v1/observations",{method:"POST",headers:{Authorization
 setPriceEdit(null);msg("priceNotice",editing?"Observation modifiée en ligne.":"Observation enregistrée en ligne.");try{await refresh()}catch{msg("priceNotice","Observation enregistrée en ligne. Actualisez pour la voir.")}}
 catch(err){msg("priceNotice",err.message,true)}finally{$("shareBtn").disabled=!connected();$("updatePrice").disabled=false}
 };
-function fillConfig(){$("projectUrl").value=config?.url||"";$("publicKey").value=config?.key||""}
-$("configForm").onsubmit=e=>{e.preventDefault();let next={url:$("projectUrl").value.trim().replace(/\/$/,""),key:$("publicKey").value.trim()};let old=config;config=next;if(!connected()){config=old;msg("configNotice","Utilisez une URL Supabase et une clé sb_publishable_ valide.",true);return}session=null;write(SESSION,null);write(CONFIG,config);onlinePrices=[];render();msg("configNotice","Configuration enregistrée. Vérifiez la connexion dans Prix et besoins.")};
-$("disconnect").onclick=()=>{config={url:"",key:""};write(CONFIG,config);session=null;write(SESSION,null);onlinePrices=[];fillConfig();render();msg("configNotice","Partage désactivé sur cet appareil.")};
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=el("a");a.href=u;a.download="intendant-sauvegarde.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg("backupNotice","Sauvegarde exportée.")};
 $("import").onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let d=JSON.parse(await f.text());if(!d.profile||!Array.isArray(d.sims)||!Array.isArray(d.prices)||!Number.isFinite(d.profile.fortune)||d.profile.fortune<0||!d.sims.every(s=>typeof s.name==="string"&&Number.isFinite(s.revenue)&&Number.isFinite(s.cost)&&Number.isFinite(hours(s))&&hours(s)>0&&(s.duration===undefined||["heures","jours"].includes(s.unit)))||!d.prices.every(p=>typeof p.product==="string"&&typeof p.village==="string"&&p.kind in labels&&Number.isFinite(p.price)))throw Error();if(!confirm("Remplacer les données locales par cette sauvegarde ?"))return;data=d;save();msg("backupNotice","Sauvegarde importée.")}catch{msg("backupNotice","Fichier de sauvegarde invalide.",true)}finally{e.target.value=""}};
-$("observed").value=today();durationSettings(true);fillConfig();render();
+$("observed").value=today();durationSettings(true);render();
 if(connected())refresh().catch(()=>msg("priceNotice","Le partage est configuré, mais le serveur est indisponible.",true));
 </script>
 </body>
