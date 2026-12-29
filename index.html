@@ -156,6 +156,14 @@ main>.page,main>.topline{width:calc(100% - clamp(65px,15vw,240px));max-width:100
 </section>
 <section id="settings" class="page" hidden>
 <div class="head"><div><div class="eyebrow">Configuration</div><h1>Réglages</h1><p class="intro">Exportez ou importez vos données personnelles.</p></div></div>
+<div class="card panel"><h2>Relier mes appareils</h2>
+<p class="intro">Pour modifier sur téléphone les observations publiées depuis votre ordinateur, créez un code sur l’ordinateur et saisissez-le sur le téléphone. Le code est valable 10 minutes et utilisable une seule fois. Gardez-le privé.</p>
+<div class="actions"><button class="btn" id="createPair" type="button">Créer un code sur cet appareil</button></div>
+<p id="pairCode" class="notice" role="status" style="overflow-wrap:anywhere;user-select:all"></p>
+<form id="pairForm"><label>Code de l’autre appareil<input id="pairInput" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="Collez le code ici"></label>
+<div class="actions"><button class="btn" type="submit">Relier cet appareil</button></div></form>
+<div class="actions"><button class="btn" id="revokePairs" type="button">Retirer les accès des autres appareils</button></div>
+<p id="pairNotice" class="notice" role="status"></p></div>
 <div class="card panel"><h2>Sauvegarde personnelle</h2><p class="intro">Exportez vos données locales pour les conserver ou les transférer vers un autre appareil. La connexion et les jetons ne sont pas exportés.</p>
 <div class="actions"><button class="btn" id="export">Exporter</button><label class="btn filelabel">Importer<input id="import" type="file" accept=".json,application/json"></label></div><p class="notice" id="backupNotice" role="status"></p></div>
 </section>
@@ -313,7 +321,7 @@ if(session?.refresh_token)s=await request("/auth/v1/token?grant_type=refresh_tok
 else s=await request("/auth/v1/signup",{method:"POST",body:"{}"});
 if(!s?.access_token)throw Error("Connexion anonyme indisponible.");session={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600)};write(SESSION,session);return session.access_token
 }
-async function refresh(){let rows=[],offset=0;while(true){let page=await request("/rest/v1/observations?select=id,author_id,village,product,kind,price,quantity,observed&order=created_at.desc,id.desc&limit=200&offset="+offset);rows.push(...page);if(page.length<200)break;offset+=page.length}let author=currentAuthor();onlinePrices=[...new Map(rows.map(v=>[v.id,v])).values()].map(({author_id,...v})=>({...v,remote:true,mine:!!author&&author_id===author}));render()}
+async function refresh(){let rows=[],offset=0;while(true){let page=await request("/rest/v1/observations?select=id,author_id,village,product,kind,price,quantity,observed&order=created_at.desc,id.desc&limit=200&offset="+offset);rows.push(...page);if(page.length<200)break;offset+=page.length}let authors=new Set(await manageableOwners());onlinePrices=[...new Map(rows.map(v=>[v.id,v])).values()].map(({author_id,...v})=>({...v,remote:true,mine:authors.has(author_id)}));render()}
 $("refresh").onclick=async()=>{try{await refresh();msg("priceNotice","Observations en ligne actualisées.")}catch(e){msg("priceNotice",e.message,true)}};
 $("priceForm").onsubmit=async e=>{e.preventDefault();let v={village:$("priceVillage").value.trim(),product:$("product").value.trim(),kind:$("kind").value,price:+$("unitPrice").value,quantity:$("quantity").value?+$("quantity").value:null,observed:$("observed").value};
 if(!v.village||!v.product){msg("priceNotice","Renseignez le village et le produit.",true);return}
@@ -327,6 +335,31 @@ catch(err){msg("priceNotice",err.message,true)}finally{$("shareBtn").disabled=!c
 };
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=el("a");a.href=u;a.download="intendant-sauvegarde.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg("backupNotice","Sauvegarde exportée.")};
 $("import").onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let d=JSON.parse(await f.text());if(!d.profile||!Array.isArray(d.sims)||!Array.isArray(d.prices)||!Number.isFinite(d.profile.fortune)||d.profile.fortune<0||!d.sims.every(s=>typeof s.name==="string"&&Number.isFinite(s.revenue)&&Number.isFinite(s.cost)&&Number.isFinite(hours(s))&&hours(s)>0&&(s.duration===undefined||["heures","jours"].includes(s.unit)))||!d.prices.every(p=>typeof p.product==="string"&&typeof p.village==="string"&&p.kind in labels&&Number.isFinite(p.price)))throw Error();if(!confirm("Remplacer les données locales par cette sauvegarde ?"))return;data=d;save();msg("backupNotice","Sauvegarde importée.")}catch{msg("backupNotice","Fichier de sauvegarde invalide.",true)}finally{e.target.value=""}};
+async function manageableOwners(){
+ if(!session)return [];
+ try{let jwt=await token();return await request("/rest/v1/rpc/intendant_my_owners",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:"{}"})}
+ catch{return [currentAuthor()].filter(Boolean)}
+}
+$("createPair").onclick=async()=>{
+ let b=$("createPair");b.disabled=true;$("pairCode").textContent="";
+ try{let jwt=await token();let code=await request("/rest/v1/rpc/intendant_create_pair",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:"{}"});
+ $("pairCode").textContent="Code à saisir sur l’autre appareil : "+code;
+ msg("pairNotice","Code créé. Ne le partagez qu’avec votre autre appareil.");
+ }catch(e){msg("pairNotice",e.message,true)}finally{b.disabled=false}
+};
+$("pairForm").onsubmit=async e=>{e.preventDefault();let b=e.submitter;if(b)b.disabled=true;
+ try{let code=$("pairInput").value.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(code))throw Error("Le code doit être complet.");
+ let jwt=await token();await request("/rest/v1/rpc/intendant_redeem_pair",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:JSON.stringify({p_code:code})});
+ $("pairInput").value="";await refresh();msg("pairNotice","Appareils reliés. Retrouvez les boutons dans Prix et besoins.");
+ }catch(err){msg("pairNotice",err.message,true)}finally{if(b)b.disabled=false}
+};
+$("revokePairs").onclick=async()=>{
+ if(!confirm("Retirer aux autres appareils l’accès aux observations publiées depuis cet appareil ?"))return;
+ let b=$("revokePairs");b.disabled=true;
+ try{let jwt=await token();await request("/rest/v1/rpc/intendant_revoke_devices",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:"{}"});
+ $("pairCode").textContent="";msg("pairNotice","Les accès liés à cet appareil ont été retirés.");
+ }catch(e){msg("pairNotice",e.message,true)}finally{b.disabled=false}
+};
 $("observed").value=today();durationSettings(true);render();
 if(connected())refresh().catch(()=>msg("priceNotice","Le partage est configuré, mais le serveur est indisponible.",true));
 </script>
