@@ -17,6 +17,21 @@
 .product-picker{position:relative;min-width:0}.product-suggestions{position:absolute;top:100%;left:0;right:0;z-index:10;max-height:230px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:4px}.product-suggestions button{display:block;width:100%;text-align:left;border:0;border-radius:5px;background:transparent;color:var(--ink);padding:8px 10px;white-space:normal}.product-suggestions button:hover,.product-suggestions button[aria-selected="true"]{background:#ead8b8;color:#48240d}.product-picker+label{margin-top:8px}
 #dashboard .head h1,#domain .head h1,#sim .head h1,#prices .head h1,#settings .head h1{font-family:"MedievalSharp","Palatino Linotype","Book Antiqua",Georgia,serif;font-weight:400;letter-spacing:0;line-height:1.2}
 .brand>div,.brand small{font-family:"MedievalSharp","Palatino Linotype","Book Antiqua",Georgia,serif;font-weight:400}.brand small{letter-spacing:1.2px}
+/* Décor de la partie beige, réservé à la zone principale. */
+main{position:relative;isolation:isolate;min-height:100vh;max-width:none;margin:0;align-self:stretch;background:radial-gradient(ellipse at top right,#f9edda 0%,var(--paper) 70%)}
+main::before{content:"";position:fixed;z-index:-1;--scene-offset:clamp(100px,18vh,200px);top:var(--scene-offset);right:0;width:calc((100vw - 244px)*.43);height:calc(100vh - var(--scene-offset));pointer-events:none;background-image:linear-gradient(to right,var(--paper) 0%,#f3e5cbeb 14%,#f3e5cb88 40%,#f3e5cb17 75%,#f3e5cb0d 100%),linear-gradient(to bottom,#f3e5cb12 0%,transparent 65%,#f3e5cb47 100%),url('eglise.jpg');background-size:cover;background-position:center,right center,65% top;background-repeat:no-repeat;mask-image:linear-gradient(to right,transparent 0%,#000 24%),linear-gradient(to bottom,transparent 0%,#000 18%);mask-composite:intersect}
+main>.page,main>.topline{width:calc(100% - clamp(65px,15vw,240px));max-width:1000px}
+@media(max-width:1100px){main>.page,main>.topline{width:100%}main::before{width:52%;opacity:.42}}
+@media(max-width:850px){main::before{width:52vw;opacity:.42}}
+@media(max-width:550px){main::before{width:70vw;opacity:.28}}
+@media(max-width:850px){.shell{grid-template-columns:minmax(0,1fr)}aside,nav,main{min-width:0}nav{max-width:100%}}
+@media(max-width:650px){
+ main{padding-top:25px}
+ main::before{position:absolute;top:12px;right:0;width:66%;height:185px;opacity:1;background-position:center,center,65% 20%;mask-image:linear-gradient(to right,transparent 0%,#000 35%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 58%,transparent 100%);mask-composite:intersect}
+ .page>.head{min-height:145px;position:relative}
+ .page>.head>div{max-width:70%}
+}
+
 </style>
 </head>
 <body>
