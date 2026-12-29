@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172d29">
+<title>L’Intendant des Royaumes</title>
+<style>
+:root{--ink:#24332d;--muted:#66736a;--forest:#18352e;--deep:#112720;--gold:#a87828;--goldlight:#e9c779;--paper:#f5f1e7;--card:#fffdf6;--line:#ded8c8;--green:#31634c;--red:#963f35;--shadow:0 3px 14px #352b1710}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bd8c37;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}h1,h2,h3,p{margin:0}h1,h2,h3,.brand{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(30px,4vw,47px);font-weight:500;line-height:1.12;letter-spacing:-1.6px}h2{font-size:25px;font-weight:500}h3{font-size:20px;font-weight:500}.shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}aside{background:linear-gradient(155deg,var(--forest),var(--deep));color:#f5e8ca;padding:29px 18px;display:flex;flex-direction:column;gap:26px;border-right:4px solid #b18b49}.brand{display:flex;align-items:center;gap:11px;font-size:23px;line-height:1.12;color:#fff4d8}.brand small{display:block;font:10px/1.5 system-ui;letter-spacing:2px;text-transform:uppercase;color:#cfb87e;margin-top:5px}.coin{width:44px;height:44px;flex:none;filter:drop-shadow(0 2px 2px #30210c66)}nav{display:grid;gap:6px}nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:#e5e8d9;border:1px solid transparent;border-radius:8px;padding:12px 10px}nav button.active{background:#ffffff12;border-color:#c49c534f;color:#ffe1a0}nav button:hover{background:#ffffff0d}.ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}.sidefoot{margin-top:auto;border-top:1px solid #ffffff25;padding:17px 5px 0;color:#c3cebe;font-size:12px}.status{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c9a65a;margin-right:6px}.status.online{background:#82c994}main{min-width:0;padding:clamp(20px,4vw,54px);max-width:1450px;width:100%;margin:auto;align-self:start}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2.2px;font-weight:700;color:var(--gold);margin-bottom:9px}.intro{color:var(--muted);max-width:690px;margin-top:10px}.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:26px}.btn{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:10px 15px;font-weight:600;white-space:nowrap}.btn.primary{background:var(--forest);border-color:var(--forest);color:#fff7e6}.btn:hover{filter:brightness(.96)}.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);padding:21px;min-width:0}.metric{position:relative;overflow:hidden;min-height:135px}.metric:first-child{background:linear-gradient(125deg,#fff8e4,#f6e8be);border-color:#d8bf80}.metric .label{font-size:13px;font-weight:650;color:var(--muted)}.value{font:500 clamp(26px,3vw,39px)/1.2 Georgia,serif;margin:9px 0 2px;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}.value .coin{width:29px;height:29px}.sub{color:var(--muted);font-size:13px}.columns{grid-template-columns:1.25fr 1fr}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.empty{padding:18px 0;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin-bottom:4px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.note{border-left:3px solid #b5924d;padding:11px 14px;background:#eee7d4;border-radius:0 8px 8px 0;color:#554b35;font-size:14px;margin:17px 0}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.positive{color:var(--green)}.negative{color:var(--red)}form{display:grid;gap:15px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}label{display:grid;gap:5px;font-weight:600;font-size:13px}input,select{width:100%;min-width:0;padding:10px 11px;background:#fffef9;color:var(--ink);border:1px solid #ccc5b5;border-radius:7px}input::placeholder{color:#858c82}.wide{grid-column:1/-1}.panel{max-width:850px}.hidden,[hidden]{display:none!important}.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:20px;padding:3px 9px;color:var(--muted)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px}td .btn{font-size:12px;padding:5px 9px}.notice{font-size:14px;color:var(--green);margin:10px 0;min-height:1.5em}.notice.error{color:var(--red)}details{margin-top:16px}summary{cursor:pointer;font-weight:650}.small{font-size:12px;color:var(--muted)}.divider{margin:20px 0;border:0;border-top:1px solid var(--line)}.mini{width:24px;height:24px}.topline{height:3px;background:linear-gradient(90deg,#ac8744,transparent);margin-bottom:24px}.list{display:grid;gap:12px}.filelabel{display:inline-flex;align-items:center;cursor:pointer}.filelabel input{display:none}
+@media(max-width:850px){.shell{grid-template-columns:1fr}aside{padding:14px 18px;gap:13px;border-right:0;border-bottom:3px solid #b18b49}.brand{font-size:21px}.brand .coin{width:34px;height:34px}nav{display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap;padding:8px;gap:6px;font-size:13px}.sidefoot{display:none}.columns{grid-template-columns:1fr}main{padding:23px 16px}.topline{margin-bottom:17px}}
+@media(max-width:550px){.metrics{grid-template-columns:1fr;gap:9px}.metric{min-height:0;padding:14px 17px}.value{margin:4px 0;font-size:29px}.head{flex-direction:column}.fields{grid-template-columns:1fr}.card{padding:16px}nav .ico{display:none}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0a7"/><stop offset=".48" stop-color="#d8a842"/><stop offset="1" stop-color="#a86e1d"/></linearGradient>
+<symbol id="ecu" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="url(#gold)" stroke="#795318" stroke-width="2"/><circle cx="24" cy="24" r="18" fill="none" stroke="#916320" stroke-width="1.4" stroke-dasharray="2 2"/><path d="M15 14h18v11c0 5-5 9-9 12-4-3-9-7-9-12z" fill="#a66c20" stroke="#754b15" stroke-width="1.5"/><path d="m19 19 2 3 3-5 3 5 2-3-1 7h-8z" fill="#fbe39a" stroke="#fbe39a" stroke-linejoin="round"/><path d="
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-7h6v7"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 20h18M6 17v-6m6 6V5m6 12V8"/></symbol>
+<symbol id="scroll" viewBox="0 0 24 24"><path d="M6 4h13v13a3 3 0 0 1-3 3H5a3 3 0 0 1-2-5h12v2a3 3 0 0 0 3 3M6 4a3 3 0 0 0-3 3v2h3zM9 8h7M9 11h7"/></symbol>
+<symbol id="market" viewBox="0 0 24 24"><path d="M3 9 5 4h14l2 5M3 9v2a3 3 0 0 0 5 2 3 3 0 0 0 4 0 3 3 0 0 0 4 0 3 3 0 0 0 5-2V9zM5 14v6h14v-6M9 20v-6h6v6"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6z"/></symbol>
+</defs></svg>
+<div class="shell">
+<aside>
+<div class="brand"><svg class="coin" aria-hidden="true"><use href="#ecu"/></svg><div>L’Intendant<small>Des Royaumes</small></div></div>
+<nav aria-label="Navigation">
+<button data-page="dashboard" class="active"><svg class="ico"><use href="#home"/></svg>Vue d’ensemble</button>
+<button data-page="domain"><svg class="ico"><use href="#shield"/></svg>Mon domaine</button>
+<button data-page="sim"><svg class="ico"><use href="#chart"/></svg>Simulations</button>
+<button data-page="prices"><svg class="ico"><use href="#market"/></svg>Prix et besoins</button>
+<button data-page="settings"><svg class="ico"><use href="#scroll"/></svg>Réglages</button>
+</nav>
+<div class="sidefoot"><span class="status" id="sideStatus"></span><span id="sideText">Mode local</span><p style="margin-top:6px">Vos données personnelles restent sur cet appareil.</p></div>
+</aside>
+<main>
+<div class="topline"></div>
+<section id="dashboard" class="page">
+<div class="head"><div><div class="eyebrow">Le registre de l’intendant</div><h1>Vue d’ensemble</h1><p class="intro" id="welcome">Suivez votre fortune et comparez vos activités dans les Royaumes.</p></div><button class="btn primary" data-go="domain">Modifier mon domaine</button></div>
+<div class="grid metrics">
+<div class="card metric"><div class="label">Ma fortune</div><div class="value"><svg class="coin" aria-label="Écu"><use href="#ecu"/></svg><span id="fortuneView">0</span></div><div class="sub">Écus disponibles</div></div>
+<div class="card metric"><div class="label">Village</div><div class="value" id="villageView">—</div><div class="sub">Domaine enregistré</div></div>
+<div class="card metric"><div class="label">Simulations</div><div class="value" id="simCount">0</div><div class="sub">Activités comparées</div></div>
+</div>
+<div class="grid columns">
+<div class="card"><div class="sectionhead"><h2>Conseil économique</h2></div><div id="advice"></div><div class="actions"><button class="btn primary" data-go="sim">Ouvrir les simulations</button></div></div>
+<div class="card"><div class="sectionhead"><h2>Prix observés</h2></div><div id="recentPrices"></div><div class="actions"><button class="btn" data-go="prices">Voir les prix et besoins</button></div></div>
+</div>
+<div class="note">Les calculs reposent sur vos saisies. L’application ne lit pas votre compte de jeu et ne réalise aucune transaction.</div>
+</section>
+<section id="domain" class="page" hidden>
+<div class="head"><div><div class="eyebrow">Votre personnage</div><h1>Mon domaine</h1><p class="intro">Ces informations sont conservées sur cet appareil.</p></div></div>
+<div class="card panel"><form id="domainForm"><div class="fields">
+<label>Nom du personnage<input id="person" maxlength="60" placeholder="Syrihus"></label>
+<label>Village<input id="village" maxlength="70" placeholder="Saint-Lizier"></label>
+<label>Ma fortune (écus)<input id="fortune" type="number" min="0" max="999999999" step=".01" required></label>
+<label>Compétences et biens<input id="assets" maxlength="200" placeholder="Mineur, champ de blé…"></label>
+</div><div class="actions"><button class="btn primary">Enregistrer</button></div></form></div>
+</section>
+<section id="sim" class="page" hidden>
+<div class="head"><div><div class="eyebrow">Calcul des revenus</div><h1>Simulations</h1><p class="intro">Comparez les gains estimés d’une activité sur une même base horaire.</p></div></div>
+<div class="card panel"><h2 style="margin-bottom:15px">Nouvelle simulation</h2>
+<form id="simForm"><div class="fields">
+<label>Nom de l’activité<input id="activity" required maxlength="70" placeholder="Pain, mine, blé…"></label>
+<label>Type<select id="simType"><option>Production</option><option>Emploi</option><option>Mine</option><option>Commerce</option><option>Autre</option></select></label>
+<label>Recettes totales du cycle (écus)<input id="revenue" type="number" min="0" max="999999999" step=".01" required placeholder="0"></label>
+<label>Dépenses totales du cycle (écus)<input id="cost" type="number" min="0" max="999999999" step=".01" required placeholder="0"></label>
+<label>Durée du cycle<input id="duration" name="duration" type="number" min=".01" max="99999" step=".01" value="1" required></label>
+<label>Unité de durée<select id="durationUnit"><option value="jours">Jours</option><option value="heures">Heures</option></select></label>
+<label>Vente assurée ?<select id="certainty"><option value="estimated">Estimation / vente incertaine</option><option value="confirmed">Revenu confirmé</option></select></label>
+</div><p class="small">Incluez matières premières, outils, salaires et taxes dans les dépenses. Pour un emploi, saisissez le salaire comme recette. La durée inclut toute la période du cycle.</p>
+<p class="small" id="durationHint">Choisissez les heures ou les jours pour chaque activité. En heures, la durée peut aller jusqu’à 24 h incluses.</p>
+<p class="note" id="durationPreview" aria-live="polite"></p>
+<div class="actions"><button class="btn primary" id="simSubmit">Ajouter au comparatif</button><button type="button" class="btn" id="cancelEdit" hidden>Annuler la modification</button><button type="button" class="btn" id="example">Exemple fictif</button></div></form>
+<p class="notice" id="simNotice" role="status"></p></div>
+<div class="card panel" style="margin-top:17px"><h2>Comparatif</h2><div id="simTable"></div></div>
+</section>
+<section id="prices" class="page" hidden>
+<div class="head"><div><div class="eyebrow">Échanges entre joueurs</div><h1>Prix et besoins</h1><p class="intro">Notez une observation locale ou partagez-la lorsque le service en ligne est configuré.</p></div></div>
+<div class="card panel"><h2 style="margin-bottom:14px">Ajouter une observation</h2>
+<form id="priceForm"><div class="fields">
+<label>Village<input id="priceVillage" required maxlength="70" placeholder="Saint-Lizier"></label>
+<label>Produit<input id="product" required maxlength="70" placeholder="Sac de blé"></label>
+<label>Type<select id="kind"><option value="besoin">Besoin d’achat</option><option value="rachat">Rachat mairie</option><option value="vente">Prix de vente</option></select></label>
+<label>Prix unitaire (écus)<input id="unitPrice" type="number" min="0" max="999999" step=".01" required></label>
+<label>Quantité (facultative)<input id="quantity" type="number" min="1" max="999999" step="1"></label>
+<label>Observé le<input id="observed" type="date" required></label>
+</div><div class="actions"><button class="btn primary" value="local" name="saveMode">Enregistrer ici</button><button class="btn" value="share" name="saveMode" id="shareBtn" disabled>Partager en ligne</button></div></form>
+<p class="notice" id="priceNotice" role="status"></p></div>
+<div class="card panel" style="margin-top:17px"><div class="sectionhead"><h2>Observations</h2><button class="btn" id="refresh" disabled>Actualiser en ligne</button></div><div id="priceTable"></div><p class="small" style="margin-top:10px">Les prix sont déclaratifs. Vérifiez le marché du jeu avant toute décision.</p></div>
+</section>
+<section id="settings" class="page" hidden>
+<div class="head"><div><div class="eyebrow">Configuration</div><h1>Réglages</h1><p class="intro">Sauvegarde locale et connexion facultative au partage.</p></div></div>
+<div class="card panel"><h2>Partage en ligne</h2><p class="intro">Connectez un projet Supabase préparé avec le fichier schema.sql fourni. Utilisez uniquement la clé publique « publishable ».</p>
+<form id="configForm" style="margin-top:16px"><label>URL du projet Supabase<input id="projectUrl" type="url" placeholder="https://votre-projet.supabase.co"></label>
+<label>Clé publique<input id="publicKey" type="password" autocomplete="off" placeholder="sb_publishable_…"></label>
+<div class="actions"><button class="btn primary">Enregistrer la connexion</button><button type="button" class="btn" id="disconnect">Déconnecter</button></div></form><p id="configNotice" class="notice" role="status"></p>
+<p class="small">Pour les joueurs, l’administrateur peut inscrire cette configuration dans le fichier index.html avant publication. Ne saisissez jamais une clé secrète ou service_role.</p></div>
+<div class="card panel" style="margin-top:17px"><h2>Sauvegarde personnelle</h2><p class="intro">Exportez vos données locales pour les conserver ou les transférer vers un autre appareil. La connexion et les jetons ne sont pas exportés.</p>
+<div class="actions"><button class="btn" id="export">Exporter</button><label class="btn filelabel">Importer<input id="import" type="file" accept=".json,application/json"></label></div><p class="notice" id="backupNotice" role="status"></p></div>
+</section>
+</main></div>
+<script>
+// Configuration publique facultative, à renseigner avant publication.
+const PUBLIC_CONFIG = {url:"",key:""};
+const $=id=>document.getElementById(id);
+const empty=()=>({profile:{person:"",village:"",fortune:0,assets:""},sims:[],prices:[]});
+const STORE="intendant-data-v1", CONFIG="intendant-config-v1", SESSION="intendant-session-v1";
+function read(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{alert("Le navigateur ne permet pas la sauvegarde locale. Exportez vos données avant de fermer.")}}
+let data=read(STORE,empty()), config=read(CONFIG,PUBLIC_CONFIG), session=read(SESSION,null), onlinePrices=[];
+if(!data.profile||!Array.isArray(data.sims)||!Array.isArray(data.prices))data=empty();
+const fmt=n=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:2});
+const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const uid=()=>globalThis.crypto?.randomUUID?.()??Date.now()+"-"+Math.random().toString(36).slice(2);
+const el=(tag,txt,cls)=>{let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
+function msg(id,t,err=false){$(id).textContent=t;$(id).className="notice"+(err?" error":"")}
+function save(){write(STORE,data);render()}
+function go(page){document.querySelectorAll(".page").forEach(s=>s.hidden=s.id!==page);document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo(0,0)}
+document.querySelectorAll("[data-page],[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page||b.dataset.go)));
+function button(txt,fn){let b=el("button",txt,"btn");b.type="button";b.onclick=fn;return b}
+function emptyBox(title,body){let d=el("div",undefined,"empty");d.append(el("strong",title),el("span",body));return d}
+function connected(){return /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config?.url||"") && /^sb_publishable_[A-Za-z0-9_-]+$/.test(config?.key||"")}
+function hours(s){return s.duration!==undefined?Number(s.duration)*(s.unit==="heures"?1:24):Number(s.days)*24}
+function durationLabel(s){let n=Number(s.duration??s.days),unit=s.duration!==undefined?s.unit:"jours";return fmt(n)+" "+(unit==="heures"?(n===1?"heure":"heures"):(n===1?"jour":"jours"))}
+function hourlyGain(s){return (s.revenue-s.cost)/hours(s)}
+function render(){
+let p=data.profile;$("fortuneView").textContent=fmt(p.fortune);$("villageView").textContent=p.village||"—";$("simCount").textContent=data.sims.length;
+$("welcome").textContent=p.person?"Bienvenue, "+p.person+". Suivez vos écus et comparez vos activités.":"Suivez votre fortune et comparez vos activités dans les Royaumes.";
+for(let k of ["person","village","fortune","assets"])$(k).value=p[k]??"";
+if(!$("priceVillage").value)$("priceVillage").value=p.village||"";
+$("sideStatus").classList.toggle("online",connected());$("sideText").textContent=connected()?"Partage configuré":"Mode local";
+$("shareBtn").disabled=$("refresh").disabled=!connected();
+let ranked=[...data.sims].sort((a,b)=>hourlyGain(b)-hourlyGain(a));
+let a=$("advice");a.replaceChildren();
+if(!ranked.length)a.append(emptyBox("Aucun calcul enregistré","Ajoutez une activité pour comparer ses recettes et ses dépenses."));
+else{let best=ranked[0],gain=hourlyGain(best);a.append(el("strong",best.name),el("div",fmt(gain)+" écus / h estimés","value "+(gain<0?"negative":"positive")),el("p",best.certainty==="confirmed"?"Revenu indiqué comme confirmé.":"La vente ou le revenu reste à confirmer.","sub"))}
+let r=$("recentPrices");r.replaceChildren();let prices=allPrices();if(!prices.length)r.append(emptyBox("Aucun prix enregistré","Ajoutez un prix de vente, un besoin ou un rachat municipal."));
+else prices.slice(0,4).forEach(v=>r.append(priceRow(v)));
+renderSims(ranked);renderPrices();
+}
+function renderSims(list){let t=$("simTable");t.replaceChildren();if(!list.length){t.append(emptyBox("Comparatif vide","Vos activités apparaîtront ici."));return}
+list.forEach(s=>{let row=el("div",undefined,"row"),left=el("div");left.append(el("strong",s.name),el("div","Durée du cycle : "+durationLabel(s),"sub"),el("div",s.type+" · "+(s.certainty==="confirmed"?"Revenu confirmé":"Revenu estimé"),"sub"));let right=el("div");right.style.textAlign="right";let gain=hourlyGain(s);right.append(el("strong",fmt(gain)+" écus/h",gain<0?"negative":"positive"),el("div",fmt(s.revenue-s.cost)+" écus / cycle","sub"),button("Modifier",()=>editSim(s)),button("Retirer",()=>{data.sims=data.sims.filter(x=>x.id!==s.id);if(editingId===s.id)cancelEdit();save()}));row.append(left,right);t.append(row)})}
+const labels={besoin:"Besoin d’achat",rachat:"Rachat mairie",vente:"Vente"};
+function allPrices(){return [...data.prices,...onlinePrices].sort((a,b)=>b.observed.localeCompare(a.observed))}
+function priceRow(v){let r=el("div",undefined,"row"),l=el("div");l.append(el("strong",v.product),el("div",v.village+" · "+labels[v.kind]+" · "+v.observed,"sub"));r.append(l,el("strong",fmt(v.price)+" écus"));return r}
+function renderPrices(){let t=$("priceTable");t.replaceChildren();let list=allPrices();if(!list.length){t.append(emptyBox("Aucune observation","Les observations locales et partagées apparaîtront ici."));return}
+let table=el("table"),head=el("tr");["Produit / village","Type","Prix","Date","Source"].forEach(x=>head.append(el("th",x)));let th=el("thead");th.append(head);table.append(th);let body=el("tbody");
+list.forEach(v=>{let tr=el("tr");tr.append(el("td",v.product+" · "+v.village),el("td",labels[v.kind]),el("td",fmt(v.price)+" écus"+(v.quantity?" × "+v.quantity:"")),el("td",v.observed));let src=el("td",v.remote?"En ligne":"Local");if(!v.remote){src.append(el("br"),button("Retirer",()=>{data.prices=data.prices.filter(x=>x.id!==v.id);save()}))}tr.append(src);body.append(tr)});table.append(body);let wrap=el("div",undefined,"tablewrap");wrap.append(table);t.append(wrap)
+}
+$("domainForm").onsubmit=e=>{e.preventDefault();data.profile={person:$("person").value.trim(),village:$("village").value.trim(),fortune:Number($("fortune").value),assets:$("assets").value.trim()};save();go("dashboard")};
+let editingId=null;
+function previewDuration(){
+let n=Number($("duration").value),u=$("durationUnit").value;
+$("durationPreview").textContent=n>0?"Durée du cycle à enregistrer : "+durationLabel({duration:n,unit:u}):"Saisissez la durée de votre cycle.";
+}
+function durationSettings(reset=false){
+let mine=$("simType").value==="Mine",unit=$("durationUnit"),duration=$("duration");
+if(reset){unit.value=mine?"heures":"jours";duration.value=1}
+unit.disabled=false;
+let wholeHours=mine&&unit.value==="heures";
+duration.min=wholeHours?"1":".01";duration.max=unit.value==="heures"?"24":"99999";duration.step=wholeHours?"1":".01";
+previewDuration();
+}
+$("simType").onchange=()=>durationSettings();
+$("durationUnit").onchange=()=>durationSettings();
+$("duration").oninput=previewDuration;
+function editSim(s){
+editingId=s.id;$("activity").value=s.name;$("simType").value=s.type;
+$("durationUnit").value=s.duration!==undefined?s.unit:"jours";
+$("duration").value=s.duration??s.days;
+$("revenue").value=s.revenue;$("cost").value=s.cost;$("certainty").value=s.certainty;
+durationSettings();$("simSubmit").textContent="Enregistrer la modification";$("cancelEdit").hidden=false;
+msg("simNotice","Modification de la simulation.");go("sim");$("activity").focus();
+}
+function cancelEdit(){editingId=null;$("simSubmit").textContent="Ajouter au comparatif";$("cancelEdit").hidden=true;msg("simNotice","")}
+$("cancelEdit").onclick=()=>{$("simForm").reset();cancelEdit();durationSettings(true);msg("simNotice","Modification annulée.")};
+$("simForm").onsubmit=e=>{e.preventDefault();let duration=+$("duration").value,unit=$("durationUnit").value,type=$("simType").value;if(!Number.isFinite(duration)||duration<=0||(unit==="heures"&&duration>24)||(type==="Mine"&&unit==="heures"&&(duration<1||!Number.isInteger(duration))))return;
+let entry={id:editingId||uid(),name:$("activity").value.trim(),type,revenue:+$("revenue").value,cost:+$("cost").value,duration,unit,certainty:$("certainty").value};
+if(editingId)data.sims=data.sims.map(s=>s.id===editingId?entry:s);else data.sims.push(entry);
+cancelEdit();save();msg("simNotice","Simulation enregistrée · durée du cycle : "+durationLabel(entry)+".")};
+$("example").onclick=()=>{cancelEdit();$("simType").value="Production";durationSettings(true);$("activity").value="Pain (exemple fictif)";$("revenue").value=24;$("cost").value=17;$("certainty").value="estimated"};
+async function request(path,opts={}){if(!connected())throw Error("Connexion non configurée.");let headers={"apikey":config.key,"Content-Type":"application/json",...(opts.headers||{})};let res=await fetch(config.url+path,{...opts,headers});let raw=await res.text();let obj;try{obj=raw?JSON.parse(raw):null}catch{obj=null}if(!res.ok)throw Error(obj?.message||obj?.msg||"Erreur de connexion ("+res.status+").");return obj}
+async function token(){
+if(session?.access_token && session.expires_at>Date.now()/1000+60)return session.access_token;
+let s;
+if(session?.refresh_token)s=await request("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:session.refresh_token})});
+else s=await request("/auth/v1/signup",{method:"POST",body:"{}"});
+if(!s?.access_token)throw Error("Connexion anonyme indisponible.");session={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600)};write(SESSION,session);return session.access_token
+}
+async function refresh(){let rows=await request("/rest/v1/observations?select=id,village,product,kind,price,quantity,observed&order=created_at.desc&limit=200");onlinePrices=rows.map(v=>({...v,remote:true}));render()}
+$("refresh").onclick=async()=>{try{await refresh();msg("priceNotice","Observations en ligne actualisées.")}catch(e){msg("priceNotice",e.message,true)}};
+$("priceForm").onsubmit=async e=>{e.preventDefault();let v={id:uid(),village:$("priceVillage").value.trim(),product:$("product").value.trim(),kind:$("kind").value,price:+$("unitPrice").value,quantity:$("quantity").value?+$("quantity").value:null,observed:$("observed").value};
+if(!v.village||!v.product){msg("priceNotice","Renseignez le village et le produit.",true);return}
+if(e.submitter?.value==="share"){try{let jwt=await token();let {id,...payload}=v;await request("/rest/v1/observations",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:JSON.stringify(payload)});msg("priceNotice","Observation partagée.");try{await refresh()}catch{msg("priceNotice","Observation partagée. Actualisez pour la voir.")}}catch(err){msg("priceNotice",err.message,true)}}
+else{data.prices.push(v);save();msg("priceNotice","Observation enregistrée sur cet appareil.")}
+};
+function fillConfig(){$("projectUrl").value=config?.url||"";$("publicKey").value=config?.key||""}
+$("configForm").onsubmit=e=>{e.preventDefault();let next={url:$("projectUrl").value.trim().replace(/\/$/,""),key:$("publicKey").value.trim()};let old=config;config=next;if(!connected()){config=old;msg("configNotice","Utilisez une URL Supabase et une clé sb_publishable_ valide.",true);return}session=null;write(SESSION,null);write(CONFIG,config);onlinePrices=[];render();msg("configNotice","Configuration enregistrée. Vérifiez la connexion dans Prix et besoins.")};
+$("disconnect").onclick=()=>{config={url:"",key:""};write(CONFIG,config);session=null;write(SESSION,null);onlinePrices=[];fillConfig();render();msg("configNotice","Partage désactivé sur cet appareil.")};
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=el("a");a.href=u;a.download="intendant-sauvegarde.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg("backupNotice","Sauvegarde exportée.")};
+$("import").onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let d=JSON.parse(await f.text());if(!d.profile||!Array.isArray(d.sims)||!Array.isArray(d.prices)||!Number.isFinite(d.profile.fortune)||d.profile.fortune<0||!d.sims.every(s=>typeof s.name==="string"&&Number.isFinite(s.revenue)&&Number.isFinite(s.cost)&&Number.isFinite(hours(s))&&hours(s)>0&&(s.duration===undefined||["heures","jours"].includes(s.unit)))||!d.prices.every(p=>typeof p.product==="string"&&typeof p.village==="string"&&p.kind in labels&&Number.isFinite(p.price)))throw Error();if(!confirm("Remplacer les données locales par cette sauvegarde ?"))return;data=d;save();msg("backupNotice","Sauvegarde importée.")}catch{msg("backupNotice","Fichier de sauvegarde invalide.",true)}finally{e.target.value=""}};
+$("observed").value=today();durationSettings(true);fillConfig();render();
+if(connected())refresh().catch(()=>msg("priceNotice","Le partage est configuré, mais le serveur est indisponible.",true));
+</script>
+</body>
+</html>
+
