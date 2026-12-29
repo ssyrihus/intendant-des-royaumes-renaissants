@@ -3,83 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#48240d">
+<meta name="theme-color" content="#172d29">
 <title>L’Intendant des Royaumes</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#372719;--muted:#70583e;--leather:#713c12;--leather-deep:#48240d;--gold:#875614;--goldlight:#e9c779;--paper:#f3e5cb;--card:#fff5e3;--line:#d9c29d;--positive:#80501d;--red:#963f35;--shadow:0 3px 14px #51300e19}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#f9edda 0%,var(--paper) 65%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bd8c37;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}h1,h2,h3,p{margin:0}h1,h2,h3,.brand{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(30px,4vw,47px);font-weight:500;line-height:1.12;letter-spacing:-1.6px}h2{font-size:25px;font-weight:500}h3{font-size:20px;font-weight:500}.shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}aside{background:linear-gradient(155deg,var(--leather),var(--leather-deep));color:#f5e0b7;padding:29px 18px;display:flex;flex-direction:column;gap:26px;border-right:4px solid #b77f37}.brand{display:flex;align-items:center;gap:11px;font-size:23px;line-height:1.12;color:#fff0cc}.brand small{display:block;font:10px/1.5 system-ui;letter-spacing:2px;text-transform:uppercase;color:#dfbb78;margin-top:5px}.coin{width:44px;height:44px;flex:none;filter:drop-shadow(0 2px 2px #30210c66)}nav{display:grid;gap:6px}nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:#f5dfb6;border:1px solid transparent;border-radius:8px;padding:12px 10px}nav button.active{background:#ffffff12;border-color:#c49c534f;color:#ffe1a0}nav button:hover{background:#ffffff0d}.ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}.sidefoot{margin-top:auto;border-top:1px solid #ffffff25;padding:17px 5px 0;color:#e2c89d;font-size:12px}.status{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ac7837;margin-right:6px}.status.online{background:#f1c767}main{min-width:0;padding:clamp(20px,4vw,54px);max-width:1450px;width:100%;margin:auto;align-self:start}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2.2px;font-weight:700;color:var(--gold);margin-bottom:9px}.intro{color:var(--muted);max-width:690px;margin-top:10px}.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:26px}.btn{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:10px 15px;font-weight:600;white-space:nowrap}.btn.primary{background:var(--leather);border-color:var(--leather);color:#fff2d6}.btn:hover{filter:brightness(.96)}.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);padding:21px;min-width:0}.metric{position:relative;overflow:hidden;min-height:135px}.metric:first-child{background:linear-gradient(125deg,#fff0ce,#efd5a2);border-color:#cba467}.metric .label{font-size:13px;font-weight:650;color:var(--muted)}.value{font:500 clamp(26px,3vw,39px)/1.2 Georgia,serif;margin:9px 0 2px;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}.value .coin{width:29px;height:29px}.sub{color:var(--muted);font-size:13px}.columns{grid-template-columns:1.25fr 1fr}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.empty{padding:18px 0;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin-bottom:4px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.note{border-left:3px solid #a87530;padding:11px 14px;background:#ead8b8;border-radius:0 8px 8px 0;color:#51371e;font-size:14px;margin:17px 0}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.positive{color:var(--positive)}.negative{color:var(--red)}form{display:grid;gap:15px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}label{display:grid;gap:5px;font-weight:600;font-size:13px}input,select{width:100%;min-width:0;padding:10px 11px;background:#fff8eb;color:var(--ink);border:1px solid #cbb28e;border-radius:7px}input::placeholder{color:#866f52}.wide{grid-column:1/-1}.panel{max-width:850px}.hidden,[hidden]{display:none!important}.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:20px;padding:3px 9px;color:var(--muted)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px}td .btn{font-size:12px;padding:5px 9px}.notice{font-size:14px;color:var(--positive);margin:10px 0;min-height:1.5em}.notice.error{color:var(--red)}details{margin-top:16px}summary{cursor:pointer;font-weight:650}.small{font-size:12px;color:var(--muted)}.divider{margin:20px 0;border:0;border-top:1px solid var(--line)}.mini{width:24px;height:24px}.topline{height:3px;background:linear-gradient(90deg,#a57029,transparent);margin-bottom:24px}.list{display:grid;gap:12px}.filelabel{display:inline-flex;align-items:center;cursor:pointer}.filelabel input{display:none}
-@media(max-width:850px){.shell{grid-template-columns:1fr}aside{padding:14px 18px;gap:13px;border-right:0;border-bottom:3px solid #b77f37}.brand{font-size:21px}.brand .coin{width:34px;height:34px}nav{display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap;padding:8px;gap:6px;font-size:13px}.sidefoot{display:none}.columns{grid-template-columns:1fr}main{padding:23px 16px}.topline{margin-bottom:17px}}
+:root{--ink:#24332d;--muted:#66736a;--forest:#18352e;--deep:#112720;--gold:#a87828;--goldlight:#e9c779;--paper:#f5f1e7;--card:#fffdf6;--line:#ded8c8;--green:#31634c;--red:#963f35;--shadow:0 3px 14px #352b1710}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bd8c37;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}h1,h2,h3,p{margin:0}h1,h2,h3,.brand{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(30px,4vw,47px);font-weight:500;line-height:1.12;letter-spacing:-1.6px}h2{font-size:25px;font-weight:500}h3{font-size:20px;font-weight:500}.shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}aside{background:linear-gradient(155deg,var(--forest),var(--deep));color:#f5e8ca;padding:29px 18px;display:flex;flex-direction:column;gap:26px;border-right:4px solid #b18b49}.brand{display:flex;align-items:center;gap:11px;font-size:23px;line-height:1.12;color:#fff4d8}.brand small{display:block;font:10px/1.5 system-ui;letter-spacing:2px;text-transform:uppercase;color:#cfb87e;margin-top:5px}.coin{width:44px;height:44px;flex:none;filter:drop-shadow(0 2px 2px #30210c66)}nav{display:grid;gap:6px}nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:#e5e8d9;border:1px solid transparent;border-radius:8px;padding:12px 10px}nav button.active{background:#ffffff12;border-color:#c49c534f;color:#ffe1a0}nav button:hover{background:#ffffff0d}.ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}.sidefoot{margin-top:auto;border-top:1px solid #ffffff25;padding:17px 5px 0;color:#c3cebe;font-size:12px}.status{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c9a65a;margin-right:6px}.status.online{background:#82c994}main{min-width:0;padding:clamp(20px,4vw,54px);max-width:1450px;width:100%;margin:auto;align-self:start}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2.2px;font-weight:700;color:var(--gold);margin-bottom:9px}.intro{color:var(--muted);max-width:690px;margin-top:10px}.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:26px}.btn{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:10px 15px;font-weight:600;white-space:nowrap}.btn.primary{background:var(--forest);border-color:var(--forest);color:#fff7e6}.btn:hover{filter:brightness(.96)}.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);padding:21px;min-width:0}.metric{position:relative;overflow:hidden;min-height:135px}.metric:first-child{background:linear-gradient(125deg,#fff8e4,#f6e8be);border-color:#d8bf80}.metric .label{font-size:13px;font-weight:650;color:var(--muted)}.value{font:500 clamp(26px,3vw,39px)/1.2 Georgia,serif;margin:9px 0 2px;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}.value .coin{width:29px;height:29px}.sub{color:var(--muted);font-size:13px}.columns{grid-template-columns:1.25fr 1fr}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.empty{padding:18px 0;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin-bottom:4px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.note{border-left:3px solid #b5924d;padding:11px 14px;background:#eee7d4;border-radius:0 8px 8px 0;color:#554b35;font-size:14px;margin:17px 0}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.positive{color:var(--green)}.negative{color:var(--red)}form{display:grid;gap:15px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}label{display:grid;gap:5px;font-weight:600;font-size:13px}input,select{width:100%;min-width:0;padding:10px 11px;background:#fffef9;color:var(--ink);border:1px solid #ccc5b5;border-radius:7px}input::placeholder{color:#858c82}.wide{grid-column:1/-1}.panel{max-width:850px}.hidden,[hidden]{display:none!important}.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:20px;padding:3px 9px;color:var(--muted)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px}td .btn{font-size:12px;padding:5px 9px}.notice{font-size:14px;color:var(--green);margin:10px 0;min-height:1.5em}.notice.error{color:var(--red)}details{margin-top:16px}summary{cursor:pointer;font-weight:650}.small{font-size:12px;color:var(--muted)}.divider{margin:20px 0;border:0;border-top:1px solid var(--line)}.mini{width:24px;height:24px}.topline{height:3px;background:linear-gradient(90deg,#ac8744,transparent);margin-bottom:24px}.list{display:grid;gap:12px}.filelabel{display:inline-flex;align-items:center;cursor:pointer}.filelabel input{display:none}
+@media(max-width:850px){.shell{grid-template-columns:1fr}aside{padding:14px 18px;gap:13px;border-right:0;border-bottom:3px solid #b18b49}.brand{font-size:21px}.brand .coin{width:34px;height:34px}nav{display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap;padding:8px;gap:6px;font-size:13px}.sidefoot{display:none}.columns{grid-template-columns:1fr}main{padding:23px 16px}.topline{margin-bottom:17px}}
 @media(max-width:550px){.metrics{grid-template-columns:1fr;gap:9px}.metric{min-height:0;padding:14px 17px}.value{margin:4px 0;font-size:29px}.head{flex-direction:column}.fields{grid-template-columns:1fr}.card{padding:16px}nav .ico{display:none}}
-.village-options{display:flex;flex-wrap:wrap;gap:8px 16px;max-height:180px;overflow:auto;margin-top:12px;padding:3px}.village-option{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500;cursor:pointer}.village-option input{width:auto;margin:0;accent-color:var(--leather)}.village-filter{margin:0 0 16px;border:1px solid var(--line);border-radius:8px;padding:10px 12px}.village-filter .actions{margin-top:9px}.village-filter .btn{font-size:12px;padding:5px 9px}
-.product-picker{position:relative;min-width:0}.product-suggestions{position:absolute;top:100%;left:0;right:0;z-index:10;max-height:230px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:4px}.product-suggestions button{display:block;width:100%;text-align:left;border:0;border-radius:5px;background:transparent;color:var(--ink);padding:8px 10px;white-space:normal}.product-suggestions button:hover,.product-suggestions button[aria-selected="true"]{background:#ead8b8;color:#48240d}.product-picker+label{margin-top:8px}
-#dashboard .head h1,#domain .head h1,#sim .head h1,#prices .head h1,#settings .head h1{font-family:"MedievalSharp","Palatino Linotype","Book Antiqua",Georgia,serif;font-weight:400;letter-spacing:0;line-height:1.2}
-.brand>div,.brand small{font-family:"MedievalSharp","Palatino Linotype","Book Antiqua",Georgia,serif;font-weight:400}.brand small{letter-spacing:1.2px}
-/* Décor de la partie beige, réservé à la zone principale. */
-main{position:relative;isolation:isolate;min-height:100vh;max-width:none;margin:0;align-self:stretch;background:radial-gradient(ellipse at top right,#f9edda 0%,var(--paper) 70%)}
-main::before{content:"";position:fixed;z-index:-1;--scene-offset:clamp(100px,18vh,200px);top:var(--scene-offset);right:0;width:calc((100vw - 244px)*.43);height:calc(100vh - var(--scene-offset));pointer-events:none;background-image:linear-gradient(to right,var(--paper) 0%,#f3e5cbeb 14%,#f3e5cb88 40%,#f3e5cb17 75%,#f3e5cb0d 100%),linear-gradient(to bottom,#f3e5cb12 0%,transparent 65%,#f3e5cb47 100%),url('eglise.jpg');background-size:cover;background-position:center,right center,65% top;background-repeat:no-repeat;mask-image:linear-gradient(to right,transparent 0%,#000 24%),linear-gradient(to bottom,transparent 0%,#000 18%);mask-composite:intersect}
-main>.page,main>.topline{width:calc(100% - clamp(65px,15vw,240px));max-width:1000px}
-@media(max-width:1100px){main>.page,main>.topline{width:100%}main::before{width:52%;opacity:.42}}
-@media(max-width:850px){main::before{width:52vw;opacity:.42}}
-@media(max-width:550px){main::before{width:70vw;opacity:.28}}
-@media(max-width:850px){.shell{grid-template-columns:minmax(0,1fr)}aside,nav,main{min-width:0}nav{max-width:100%}}
-@media(max-width:650px){
- main{padding-top:25px}
- main::before{position:absolute;top:12px;right:0;width:66%;height:185px;opacity:1;background-position:center,center,65% 20%;mask-image:linear-gradient(to right,transparent 0%,#000 35%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 58%,transparent 100%);mask-composite:intersect}
- .page>.head{min-height:145px;position:relative}
- .page>.head>div{max-width:70%}
-}
-
-/* Navigation et observations sur téléphone. */
-@media(max-width:850px){
- .shell{grid-template-columns:clamp(88px,24vw,165px) minmax(0,1fr);align-items:start}
- aside{position:sticky;top:0;align-self:start;min-width:0;height:100vh;height:100dvh;overflow-y:auto;padding:16px 8px;gap:18px;border:0;border-right:2px solid #b77f37}
- .brand{flex-direction:column;justify-content:center;text-align:center;gap:5px;font-size:clamp(14px,3.8vw,22px);overflow-wrap:anywhere}
- .brand .coin{width:34px;height:34px}.brand small{font-size:8px;letter-spacing:.7px;margin-top:3px}
- nav{display:grid;gap:5px;overflow:visible;min-width:0;max-width:100%}
- nav button{white-space:normal;min-width:0;line-height:1.2;font-size:13px;padding:8px 5px;gap:7px}
- nav .ico{display:block;width:19px;height:19px}
- main{min-width:0;width:100%;padding:20px 14px;align-self:stretch}
- main>.page,main>.topline{width:100%;max-width:none}
- main::before{position:absolute;top:12px;right:0;width:60%;height:165px;opacity:.8}
- .page>.head{min-height:125px;position:relative;display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
- .page>.head>div{max-width:100%}
- h1{font-size:clamp(25px,6.3vw,39px);overflow-wrap:anywhere;letter-spacing:-.6px}
- h2{font-size:22px;overflow-wrap:anywhere}
- .metrics,.columns,.fields{grid-template-columns:minmax(0,1fr)}
- .metric{min-height:0}.card{padding:14px}.btn{white-space:normal;overflow-wrap:anywhere}
- #priceTable .tablewrap{overflow:visible}
- #priceTable table,#priceTable tbody{display:block;width:100%}
- #priceTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- #priceTable tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;padding:11px;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
- #priceTable td{display:block;min-width:0;padding:3px 0;border:0;overflow-wrap:anywhere;font-size:14px}
- #priceTable td::before{content:attr(data-label);display:block;font-size:11px;font-weight:650;color:var(--muted)}
- #priceTable td:first-child{grid-column:1/-1;font-weight:700;font-size:16px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:3px}
- #priceTable td:first-child::before,#priceTable td:last-child::before{display:none}
- #priceTable td:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
- #priceTable td:last-child:empty{display:none}
- #priceTable td .btn{min-height:40px;padding:7px 10px;font-size:13px}
-}
-@media(max-width:550px){
- .brand{font-size:clamp(11px,3.1vw,17px)}.brand>div{white-space:nowrap;overflow-wrap:normal}
- nav button{flex-direction:column;text-align:center;gap:4px;padding:8px 2px;font-size:11px}
- nav .ico{display:block;width:19px;height:19px}
- main{padding:17px 11px}
- .page>.head{min-height:120px}
- .eyebrow{font-size:9px;letter-spacing:1.2px}
- .value{font-size:27px}
- .sectionhead{flex-wrap:wrap}
-}
-
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0a7"/><stop offset=".48" stop-color="#d8a842"/><stop offset="1" stop-color="#a86e1d"/></linearGradient>
-<symbol id="ecu" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="url(#gold)" stroke="#795318" stroke-width="2"/><circle cx="24" cy="24" r="18" fill="none" stroke="#916320" stroke-width="1.4" stroke-dasharray="2 2"/><path d="M15 14h18v11c0 5-5 9-9 12-4-3-9-7-9-12z" fill="#a66c20" stroke="#754b15" stroke-width="1.5"/><path d="m19 19 2 3 3-5 3 5 2-3-1 7h-8z" fill="#fbe39a" stroke="#fbe39a" stroke-linejoin="round"/><path d="
+<symbol id="ecu" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="url(#gold)" stroke="#795318" stroke-width="2"/><circle cx="24" cy="24" r="18" fill="none" stroke="#916320" stroke-width="1.4" stroke-dasharray="2 2"/><path d="M15 14h18v11c0 5-5 9-9 12-4-3-9-7-9-12z" fill="#a66c20" stroke="#754b15" stroke-width="1.5"/><path d="m19 19 2 3 3-5 3 5 2-3-1 7h-8z" fill="#fbe39a" stroke="#fbe39a" stroke-linejoin="round"/><path d="M20 29h8" stroke="#fbe39a" stroke-width="2"/></symbol>
 <symbol id="home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-7h6v7"/></symbol>
 <symbol id="chart" viewBox="0 0 24 24"><path d="M3 20h18M6 17v-6m6 6V5m6 12V8"/></symbol>
 <symbol id="scroll" viewBox="0 0 24 24"><path d="M6 4h13v13a3 3 0 0 1-3 3H5a3 3 0 0 1-2-5h12v2a3 3 0 0 0 3 3M6 4a3 3 0 0 0-3 3v2h3zM9 8h7M9 11h7"/></symbol>
@@ -141,46 +78,43 @@ main>.page,main>.topline{width:calc(100% - clamp(65px,15vw,240px));max-width:100
 <div class="card panel" style="margin-top:17px"><h2>Comparatif</h2><div id="simTable"></div></div>
 </section>
 <section id="prices" class="page" hidden>
-<div class="head"><div><div class="eyebrow">Échanges entre joueurs</div><h1>Prix et besoins</h1><p class="intro">Enregistrez une observation en ligne pour la partager avec les joueurs.</p></div></div>
-<div class="card panel"><h2 id="priceHeading" style="margin-bottom:14px">Ajouter une observation</h2>
+<div class="head"><div><div class="eyebrow">Échanges entre joueurs</div><h1>Prix et besoins</h1><p class="intro">Notez une observation locale ou partagez-la lorsque le service en ligne est configuré.</p></div></div>
+<div class="card panel"><h2 style="margin-bottom:14px">Ajouter une observation</h2>
 <form id="priceForm"><div class="fields">
 <label>Village<input id="priceVillage" required maxlength="70" placeholder="Saint-Lizier"></label>
-<div class="product-picker"><label>Produit<input id="product" required maxlength="70" placeholder="Ex. miche de pain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="entrySuggestions"></label><div id="entrySuggestions" class="product-suggestions" role="listbox" hidden></div></div><datalist id="productCatalogue"></datalist>
-<label>Type<select id="kind" required><option value="" disabled hidden>Choisir un type</option><option value="vente" selected>Prix de vente</option><option value="rachat">Rachat mairie</option></select></label>
+<label>Produit<input id="product" required maxlength="70" placeholder="Sac de blé"></label>
+<label>Type<select id="kind"><option value="besoin">Besoin d’achat</option><option value="rachat">Rachat mairie</option><option value="vente">Prix de vente</option></select></label>
 <label>Prix unitaire (écus)<input id="unitPrice" type="number" min="0" max="999999" step=".01" required></label>
 <label>Quantité (facultative)<input id="quantity" type="number" min="1" max="999999" step="1"></label>
 <label>Observé le<input id="observed" type="date" required></label>
-</div><div class="actions"><button class="btn primary" type="submit" id="shareBtn" disabled>Enregistrer en ligne</button><button class="btn primary" value="edit" name="saveMode" id="updatePrice" hidden>Enregistrer les modifications</button><button class="btn" type="button" id="cancelPriceEdit" hidden>Annuler</button></div></form>
+</div><div class="actions"><button class="btn primary" value="local" name="saveMode">Enregistrer ici</button><button class="btn" value="share" name="saveMode" id="shareBtn" disabled>Partager en ligne</button></div></form>
 <p class="notice" id="priceNotice" role="status"></p></div>
-<div class="card panel" style="margin-top:17px"><div class="sectionhead"><h2>Observations</h2><button class="btn" id="refresh" disabled>Actualiser en ligne</button></div><details class="village-filter" open><summary id="villageSummary">Villages affichés</summary><div class="actions"><button class="btn" type="button" id="allVillages">Tout sélectionner</button><button class="btn" type="button" id="noVillages">Tout désélectionner</button></div><div id="villageOptions" class="village-options" role="group" aria-label="Sélection des villages"></div></details><div style="margin:0 0 16px;max-width:440px"><div class="product-picker"><label>Rechercher un produit<input id="productSearch"  placeholder="Ex. miche de pain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="filterSuggestions"></label><div id="filterSuggestions" class="product-suggestions" role="listbox" hidden></div></div><p class="small" style="margin:5px 0 9px">Choisissez une proposition pour appliquer le filtre.</p><label>Produits à afficher<select id="productFilter"><option value="">Tous les produits</option></select></label><p class="small" style="margin-top:5px">Catalogue indicatif du <a href="https://wiki.renaissancekingdoms.com/fr/Objet" target="_blank" rel="noopener noreferrer">wiki officiel</a>. Les produits saisis librement restent disponibles.</p></div><div id="priceTable"></div><p class="small" style="margin-top:10px">Vous pouvez modifier ou supprimer les observations en ligne publiées depuis ce navigateur. Les prix sont déclaratifs. Vérifiez le marché du jeu avant toute décision.</p></div>
+<div class="card panel" style="margin-top:17px"><div class="sectionhead"><h2>Observations</h2><button class="btn" id="refresh" disabled>Actualiser en ligne</button></div><div id="priceTable"></div><p class="small" style="margin-top:10px">Les prix sont déclaratifs. Vérifiez le marché du jeu avant toute décision.</p></div>
 </section>
 <section id="settings" class="page" hidden>
-<div class="head"><div><div class="eyebrow">Configuration</div><h1>Réglages</h1><p class="intro">Exportez ou importez vos données personnelles.</p></div></div>
-<div class="card panel"><h2>Relier mes appareils</h2>
-<p class="intro">Pour modifier sur téléphone les observations publiées depuis votre ordinateur, créez un code sur l’ordinateur et saisissez-le sur le téléphone. Le code est valable 10 minutes et utilisable une seule fois. Gardez-le privé.</p>
-<div class="actions"><button class="btn" id="createPair" type="button">Créer un code sur cet appareil</button></div>
-<p id="pairCode" class="notice" role="status" style="overflow-wrap:anywhere;user-select:all"></p>
-<form id="pairForm"><label>Code de l’autre appareil<input id="pairInput" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="Collez le code ici"></label>
-<div class="actions"><button class="btn" type="submit">Relier cet appareil</button></div></form>
-<div class="actions"><button class="btn" id="revokePairs" type="button">Retirer les accès des autres appareils</button></div>
-<p id="pairNotice" class="notice" role="status"></p></div>
-<div class="card panel"><h2>Sauvegarde personnelle</h2><p class="intro">Exportez vos données locales pour les conserver ou les transférer vers un autre appareil. La connexion et les jetons ne sont pas exportés.</p>
+<div class="head"><div><div class="eyebrow">Configuration</div><h1>Réglages</h1><p class="intro">Sauvegarde locale et connexion facultative au partage.</p></div></div>
+<div class="card panel"><h2>Partage en ligne</h2><p class="intro">Connectez un projet Supabase préparé avec le fichier schema.sql fourni. Utilisez uniquement la clé publique « publishable ».</p>
+<form id="configForm" style="margin-top:16px"><label>URL du projet Supabase<input id="projectUrl" type="url" placeholder="https://votre-projet.supabase.co"></label>
+<label>Clé publique<input id="publicKey" type="password" autocomplete="off" placeholder="sb_publishable_…"></label>
+<div class="actions"><button class="btn primary">Enregistrer la connexion</button><button type="button" class="btn" id="disconnect">Déconnecter</button></div></form><p id="configNotice" class="notice" role="status"></p>
+<p class="small">Pour les joueurs, l’administrateur peut inscrire cette configuration dans le fichier index.html avant publication. Ne saisissez jamais une clé secrète ou service_role.</p></div>
+<div class="card panel" style="margin-top:17px"><h2>Sauvegarde personnelle</h2><p class="intro">Exportez vos données locales pour les conserver ou les transférer vers un autre appareil. La connexion et les jetons ne sont pas exportés.</p>
 <div class="actions"><button class="btn" id="export">Exporter</button><label class="btn filelabel">Importer<input id="import" type="file" accept=".json,application/json"></label></div><p class="notice" id="backupNotice" role="status"></p></div>
 </section>
 </main></div>
 <script>
 // Configuration publique facultative, à renseigner avant publication.
-const PUBLIC_CONFIG = {url:"https://xywlcqnqufzspyfwawes.supabase.co",key:"sb_publishable_Yn0b40o6yR5Ig0KOSyqW-g_8SFhyZTJ"};
+const PUBLIC_CONFIG = {url:"",key:""};
 const $=id=>document.getElementById(id);
 const empty=()=>({profile:{person:"",village:"",fortune:0,assets:""},sims:[],prices:[]});
-const STORE="intendant-data-v1", SESSION="intendant-session-v1";
+const STORE="intendant-data-v1", CONFIG="intendant-config-v1", SESSION="intendant-session-v1";
 function read(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{alert("Le navigateur ne permet pas la sauvegarde locale. Exportez vos données avant de fermer.")}}
-let data=read(STORE,empty()), config=PUBLIC_CONFIG, session=read(SESSION,null), onlinePrices=[];
+let data=read(STORE,empty()), config=read(CONFIG,PUBLIC_CONFIG), session=read(SESSION,null), onlinePrices=[];
+let editingPriceId=null, editingPriceRemote=false;
 if(!data.profile||!Array.isArray(data.sims)||!Array.isArray(data.prices))data=empty();
 const fmt=n=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:2});
 const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-function displayDate(value){let m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||"");return m?m[3]+" "+m[2]+" "+m[1]:value||"—"}
 const uid=()=>globalThis.crypto?.randomUUID?.()??Date.now()+"-"+Math.random().toString(36).slice(2);
 const el=(tag,txt,cls)=>{let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
 function msg(id,t,err=false){$(id).textContent=t;$(id).className="notice"+(err?" error":"")}
@@ -194,173 +128,82 @@ function hours(s){return s.duration!==undefined?Number(s.duration)*(s.unit==="he
 function durationLabel(s){let n=Number(s.duration??s.days),unit=s.duration!==undefined?s.unit:"jours";return fmt(n)+" "+(unit==="heures"?(n===1?"heure":"heures"):(n===1?"jour":"jours"))}
 function hourlyGain(s){return (s.revenue-s.cost)/hours(s)}
 function render(){
-let p=data.profile;$("fortuneView").textContent=fmt(p.fortune);$("villageView").textContent=p.village||"—";$("simCount").textContent=data.sims.length;
-$("welcome").textContent=p.person?"Bienvenue, "+p.person+". Suivez vos écus et comparez vos activités.":"Suivez votre fortune et comparez vos activités dans les Royaumes.";
-for(let k of ["person","village","fortune","assets"])$(k).value=p[k]??"";
-if(!$("priceVillage").value)$("priceVillage").value=p.village||"";
-$("sideStatus").classList.toggle("online",connected());$("sideText").textContent=connected()?"Partage configuré":"Mode local";
-$("shareBtn").disabled=$("refresh").disabled=!connected();
-let ranked=[...data.sims].sort((a,b)=>hourlyGain(b)-hourlyGain(a));
-let a=$("advice");a.replaceChildren();
-if(!ranked.length)a.append(emptyBox("Aucun calcul enregistré","Ajoutez une activité pour comparer ses recettes et ses dépenses."));
-else{let best=ranked[0],gain=hourlyGain(best);a.append(el("strong",best.name),el("div",fmt(gain)+" écus / h estimés","value "+(gain<0?"negative":"positive")),el("p",best.certainty==="confirmed"?"Revenu indiqué comme confirmé.":"La vente ou le revenu reste à confirmer.","sub"))}
-let r=$("recentPrices");r.replaceChildren();let prices=allPrices();if(!prices.length)r.append(emptyBox("Aucun prix enregistré","Ajoutez un prix de vente, un besoin ou un rachat municipal."));
-else prices.slice(0,4).forEach(v=>r.append(priceRow(v)));
-renderSims(ranked);renderPrices();
+ let p=data.profile;$("fortuneView").textContent=fmt(p.fortune);$("villageView").textContent=p.village||"—";$("simCount").textContent=data.sims.length;
+ $("welcome").textContent=p.person?"Bienvenue, "+p.person+". Suivez vos écus et comparez vos activités.":"Suivez votre fortune et comparez vos activités dans les Royaumes.";
+ for(let k of ["person","village","fortune","assets"])$(k).value=p[k]??"";
+ if(!$("priceVillage").value)$("priceVillage").value=p.village||"";
+ $("sideStatus").classList.toggle("online",connected());$("sideText").textContent=connected()?"Partage configuré":"Mode local";
+ $("shareBtn").disabled=$("refresh").disabled=!connected();
+ let ranked=[...data.sims].sort((a,b)=>hourlyGain(b)-hourlyGain(a));
+ let a=$("advice");a.replaceChildren();
+ if(!ranked.length)a.append(emptyBox("Aucun calcul enregistré","Ajoutez une activité pour comparer ses recettes et ses dépenses."));
+ else{let best=ranked[0],gain=hourlyGain(best);a.append(el("strong",best.name),el("div",fmt(gain)+" écus / h estimés","value "+(gain<0?"negative":"positive")),el("p",best.certainty==="confirmed"?"Revenu indiqué comme confirmé.":"La vente ou le revenu reste à confirmer.","sub"))}
+ let r=$("recentPrices");r.replaceChildren();let prices=allPrices();if(!prices.length)r.append(emptyBox("Aucun prix enregistré","Ajoutez un prix de vente, un besoin ou un rachat municipal."));
+ else prices.slice(0,4).forEach(v=>r.append(priceRow(v)));
+ renderSims(ranked);renderPrices();
 }
 function renderSims(list){let t=$("simTable");t.replaceChildren();if(!list.length){t.append(emptyBox("Comparatif vide","Vos activités apparaîtront ici."));return}
-list.forEach(s=>{let row=el("div",undefined,"row"),left=el("div");left.append(el("strong",s.name),el("div","Durée du cycle : "+durationLabel(s),"sub"),el("div",s.type+" · "+(s.certainty==="confirmed"?"Revenu confirmé":"Revenu estimé"),"sub"));let right=el("div");right.style.textAlign="right";let gain=hourlyGain(s);right.append(el("strong",fmt(gain)+" écus/h",gain<0?"negative":"positive"),el("div",fmt(s.revenue-s.cost)+" écus / cycle","sub"),button("Modifier",()=>editSim(s)),button("Retirer",()=>{data.sims=data.sims.filter(x=>x.id!==s.id);if(editingId===s.id)cancelEdit();save()}));row.append(left,right);t.append(row)})}
-const labels={besoin:"Besoin d’achat",rachat:"Rachat mairie",vente:"Prix de vente"};
+ list.forEach(s=>{let row=el("div",undefined,"row"),left=el("div");left.append(el("strong",s.name),el("div","Durée du cycle : "+durationLabel(s),"sub"),el("div",s.type+" · "+(s.certainty==="confirmed"?"Revenu confirmé":"Revenu estimé"),"sub"));let right=el("div");right.style.textAlign="right";let gain=hourlyGain(s);right.append(el("strong",fmt(gain)+" écus/h",gain<0?"negative":"positive"),el("div",fmt(s.revenue-s.cost)+" écus / cycle","sub"),button("Modifier",()=>editSim(s)),button("Retirer",()=>{data.sims=data.sims.filter(x=>x.id!==s.id);if(editingId===s.id)cancelEdit();save()}));row.append(left,right);t.append(row)})}
+const labels={besoin:"Besoin d’achat",rachat:"Rachat mairie",vente:"Vente"};
 function allPrices(){return [...data.prices,...onlinePrices].sort((a,b)=>b.observed.localeCompare(a.observed))}
-function priceRow(v){let r=el("div",undefined,"row"),l=el("div");l.append(el("strong",v.product),el("div",v.village+" · "+labels[v.kind]+" · "+displayDate(v.observed),"sub"));r.append(l,el("strong",fmt(v.price)+" écus"));return r}
-let editingPriceId=null;
-function currentAuthor(){try{let part=session?.access_token?.split(".")[1];if(!part)return null;return JSON.parse(atob(part.replace(/-/g,"+").replace(/_/g,"/"))).sub||null}catch{return null}}
-function setPriceEdit(v){
- editingPriceId=v?.id||null;
- $("priceHeading").textContent=v?"Modifier l’observation en ligne":"Ajouter une observation";
- $("shareBtn").hidden=!!v;
- $("updatePrice").hidden=$("cancelPriceEdit").hidden=!v;
- if(v){$("priceVillage").value=v.village;$("product").value=v.product;$("kind").value=["vente","rachat"].includes(v.kind)?v.kind:"";$("unitPrice").value=v.price;$("quantity").value=v.quantity??"";$("observed").value=v.observed;go("prices");$("priceHeading").scrollIntoView({behavior:"smooth",block:"start"});$("priceVillage").focus({preventScroll:true})}
- else{$("priceForm").reset();$("observed").value=today();$("priceVillage").value=data.profile.village||""}
+function priceRow(v){let r=el("div",undefined,"row"),l=el("div");l.append(el("strong",v.product),el("div",v.village+" · "+labels[v.kind]+" · "+v.observed,"sub"));r.append(l,el("strong",fmt(v.price)+" écus"));return r}
+function renderPrices(){let t=$("priceTable");t.replaceChildren();let list=allPrices();if(!list.length){t.append(emptyBox("Aucune observation","Les observations locales et partagées apparaîtront ici."));return}
+ let table=el("table"),head=el("tr");["Produit / village","Type","Prix","Date","Source / actions"].forEach(x=>head.append(el("th",x)));let th=el("thead");th.append(head);table.append(th);let body=el("tbody");
+ list.forEach(v=>{let tr=el("tr");tr.append(el("td",v.product+" · "+v.village),el("td",labels[v.kind]),el("td",fmt(v.price)+" écus"+(v.quantity?" × "+v.quantity:"")),el("td",v.observed));let src=el("td",v.remote?"En ligne":"Local");src.append(el("br"),button("Modifier",()=>editPrice(v)),button("Supprimer",()=>deletePrice(v)));tr.append(src);body.append(tr)});table.append(body);let wrap=el("div",undefined,"tablewrap");wrap.append(table);t.append(wrap)
 }
-$("cancelPriceEdit").onclick=()=>{setPriceEdit(null);msg("priceNotice","Modification annulée.")};
-async function deleteOnlinePrice(v){
- if(!confirm("Supprimer définitivement cette observation en ligne : "+v.product+" à "+v.village+" ?"))return;
- try{let jwt=await token();let rows=await request("/rest/v1/observations?id=eq."+encodeURIComponent(v.id),{method:"DELETE",headers:{Authorization:"Bearer "+jwt,Prefer:"return=representation"}});if(!rows?.length)throw Error("Suppression refusée ou observation introuvable.");if(editingPriceId===v.id)setPriceEdit(null);onlinePrices=onlinePrices.filter(x=>x.id!==v.id);render();msg("priceNotice","Observation supprimée en ligne.");try{await refresh()}catch{}}catch(e){msg("priceNotice",e.message,true)}
-}
-const PRODUCT_CATALOGUE = [{"category":"Aliments et boissons","items":["Andouillette gratinée au chèvre","Anguille","Baobab au rhum","Barracuda","Beignets à l'orange","Beignets à l'orange (périmé)","Beignets aux épices","Beignets aux épices (périmé)","Beignets croquants aux amandes","Beignets croquants aux amandes (périmé)","Beignets tout-de-miel","Beignets tout-de-miel (périmé)","Bescuit de fortune","Bière","Bière à la cannelle","Bière ambrée","Bière au beurre","Bière au cumin","Bière au safran","Bière cuvée spéciale Saint-Patrick 1468","Bière cuvée spéciale Saint-Patrick 1470","Bière cuvée spéciale Saint-Patrick 1472","Bière cuvée spéciale Saint-Patrick 1473","Bière cuvée spéciale Saint-Patrick 1474","Bières épicées","Bières spéciales Saint-Patrick","Bogue de châtaigne","Boite de Délices d'Azazel","Boite de foie gras","Bonbon d'Halloween","Bouchée de poisson au safran","Bouteille d'huile d'olives","Bouteille de lait","Bouteille de lait de brebis","Bouteille de lait de chèvre","Bouteille de vin","Bouteille de vin d'Artois, cuvée 1452","Bouteille de vin de Noël","Brioche du virtuose de la pâte","Brochet","Bûche de la joie","Cabillaud","Canne sucre d'orge","Carpe","Cerise","Châtaigne","Chausson aux amandes","Chausson aux amandes (périmé)","Chausson aux pommes","Chef-d'oeuvre carnassier","Chocolat de Noël à la liqueur","Chope de bière","Collection complète des 7 bières de la Saint Patrick","Collection complète des 8 bières de la Saint Patrick","Compote de pommes aux fruits secs","Compote de pommes aux fruits secs (périmé)","Compote de pommes royale","Compote de pommes royale (périmé)","Congre","Crêpe au miel de fleurs","Crêpe au miel de romarin","Crêpe dentelle","Cuvée spéciale trou noir","Darioles à l'orange","Darioles à l'orange (périmé)","Darioles aux fruits secs","Darioles aux fruits secs royale (périmé)","Dattes","Daurade","Délice épicé d'Éros","Délicieux bonbon d'Halloween","Don Quiche","Douceur fruitée de Tantale","Dragée de Satan","Dragée infernale","Eau-de-vie à la cannelle","Eau-de-vie au cumin","Eau-de-vie de grain","Eau-de-vie safranée","Élixir","Élixir du Forçat","Entremet nougaté de Midas","Essence curative","Friandises","Fruit","Fruit fermenté","Fût de bière","Galette royale","Gâteau au miel et aux noix","Gâteau au miel et aux noix (périmé)","Gâteau aux fruits secs","Gâteau aux fruits secs (périmé)","Gâteau aux pommes de grand-maman","Gâteau aux pommes de grand-maman (périmé)","Gâteau impérial à l'orange","Gâteau impérial à l'orange (périmé)","Gelée royale","Goujon","Gourde","Gourmandise confite d'Arès","Grand élixir de Sainte Hildegarde","Hareng","Huile de Luminescence","Huile de Renforcement","Hydromel aromatique","Hydromel demi-sec","Hydromel sec","Jambon","Jambon de Bayonne","Jambon de Forêt Noire","Jambon Iberico","Jambonneau","Jarre de jus de maguey","Lait chaud au ghee","Légume","Liqueur","Liqueur Cristal de Prune","Liqueur d'Aristote","Liqueur d'Artichaut","Liqueur d'Extrême-Onction","Liqueur de Lion","Liqueur Felix Felicis","Liqueur Fraise des Bois","Liqueur Nabuchodonosor","Liqueur Rosée Matinale","Liqueur Sirop de Noix","Livre d'olives","Livre de raisins","Merlan","Miche de pain","Miel d'anis","Miel de fleurs","Miel de lavande","Miel de romarin","Miel de thym","Morceau de viande","Moyen élixir de Sainte Hildegarde","Mulet","Noisette","Nougat de Belzébuth","Noyau de cerise","Oeuf de 100 ans","Oeuf de 1000 ans","Oeuf en chocolat","Omble chevalier","Ombre","Onguent à la purée de cerise","Onguent à la purée de châtaigne","Oublie au miel de fleurs","Oublie au miel de lavande","Pack de bières spécial Saint-Patrick","Pain au lait","Pain aux noisettes","Pain d'épice","Pain de manioc perlé","Pain de seigle","Pain de viande","Pain des poutres","Panier de bulots","Part de galette des oies","Part de galette des oies fournée 1466","Part de galette royale","Part de galette royale 1467","Part de galette royale 1468","Pâté au porc salé de Noël","Pâté de foie des familles","Pâté en croûte au cumin","Pâtisserie","Petit élixir de Sainte Hildegarde","Pierogi","Poire confite de Bélial","Poisson","Poisson d'Avril","Porc au miel de fleurs","Porc au miel de thym","Porcs au miel","Pot de ghee","Pot de sirop d'érable","Pot de yaourt","Potion","Praline d'Asmodée","Praline de Lucifer","Prune confite de Léviathan","Purée d'amandes","Purée d'amandes (périmé)","Purée de noix","Purée de noix (périmé)","Racine de manioc","Raie","Rascasse","Régal infernal de Bacchus","Rouget","Sac d'orge","Sac de maïs","Saucisson sec aux noisettes","Saumon","Silure","Sole","Taillis aux épices","Taillis aux épices (périmé)","Taillis aux fruits secs","Taillis aux fruits secs (périmé)","Tapisserie","Tarte à l'enclume","Tarte aux légumes","Tarte aux pommes et à la cannelle","Tarte aux trois miels","Tartelette aux noix","Tartelette aux noix (périmé)","Tartelette aux pommes","Tartelette aux pommes (périmé)","Tartelette déstructurée","Tentation sucrée de Phtonos","Thon","Tibiscuit","Timbale de pulque","Timbale de vin chaud","Tonneau de vin","Tonnelet de cidre","Tonnelet de vin de Porto","Tonnelet de vin de Tokay","Tonnelet de vin Retsina","Tonnelet de whiskey","Tonnelet de whisky","Tournedos Chateaubriand","Tourte à la citrouille","Truite","Turbot","Vin","Vin d'Anjou","Vin de Bordeaux","Vin de Bourgogne","Vin de Champagne","Vin de Porto","Vin de Toscane","Vin Rioja","Volupté croquante d'Aergie"]},{"category":"Produits agricoles et matières premières","items":["Boisseau de sel","Bouleau","Bouquet d'achillées","Bouquet de Garance","Bouquet de guède","Bouquet de passeroses","Buisson commun","Carcasse de brebis","Caroubier","Demi-quintal de carcasses de chèvre","Demi-quintal de carcasses de cochon","Graine","Hêtre","Kilo de minerai de fer","Livre de raisin","Moût","Pain d'argile","Peau","Pelote de laine","Quintal de carcasses de vache","Quintal de pierre","Sac de blé","Sac de farine","Sac de houblon","Sac de malt","Saule","Stère de bois"]},{"category":"Plantes médicinales","items":["Baie de Sureau Noir","Branche de Céleri","Branche de Thym","Brin d'Angélique","Brin de Lavande","Brin de Marjolaine","Brin de Romarin","Feuille de Menthe","Feuille de Tilleul","Fleur d'Anis","Fleur de Bourrache","Fleur de Camomille","Fleur de Partenelle","Fleur de Pavot Blanc","Morceau d'écorce de Saule Blanc"]},{"category":"Produits intermédiaires","items":["Buisson taillé","Cadre pour toile","Coque","Dose de colorant beige","Dose de colorant blanc","Dose de colorant bleu","Dose de colorant cyan","Dose de colorant gris","Dose de colorant jaune","Dose de colorant marron","Dose de colorant noir","Dose de colorant pourpre","Dose de colorant rouge","Dose de colorant vert","Grande voile","Kilo de fer brut","Literie","Mât","Petite échelle","Petite voile","Pierre de taille","Planche de bois","Pot de culture","Roue","Seau non cerclé","Toile de peintre","Toise de corde","Toit de puits","Tonneau"]},{"category":"Mobilier et aménagements","items":["Armoire ouvragée","Armoire Rustica Fashionista","Armoire rustique","Baignoire de luxe","Banc rustique","Banquette ouvragée","Baquet pour le bain","Bibliothèque rustique","Bibliothèque savante","Bouleau taillé","Bureau de l'explorateur","Bureau rustique","Canapé avec coussins","Chaise ouvragée","Chandelle paysanne","Cheminée au chaudron","Cheminée Joyeuse","Cheminée luxueuse","Cheminée rustique","Coffre d'explorateur","Coffre d'herboriste","Coffre de médecin","Coffre rustique","Commode rustique","Fauteuil à bascule","Fauteuil brodé","Feu rustique","Grand chandelier","Grand coffre de maître","Grand coffre ouvragé","Grand lit confort","Grande sculpture de pierre","Hêtre taillé","Lectrin domestique","Lit à baldaquin","Lit bas","Lit ouvragé","Mare d'agrément","Monolithe de pierre","Mur avec motifs celtiques","Mur de pierre délabré","Mur en torchis","Paillasse","Panneau d'affichage","Paravent de bois","Parterre de passeroses","Petite fontaine","Pigeonnier","Point d'eau","Portrait du comte Raymond","Pot de passeroses","Puits rustique","Saule taillé","Sol de pierre","Sol de terre battue","Statue du Protecteur","Statuette de pierre","Table de jardin bucolique","Table de pierre","Table ouvragée","Table rustique","Table rustique aux victuailles","Tabouret en pierre","Tabouret rustique","Tapis classique","Tapis de couturier","Tapis en peau d'ours","Tapis grand confort","Tapis rustique","Tapisserie murale","Torche d'intérieur","Vaisselier classique","Vaisselier d'or et d'argent","Vasque classique","Vasque rustique","Vieille barrique"]},{"category":"Vêtements et accessoires","items":["Bandelettes-aux-chevilles","Bandelettes-aux-poignets","Bas","Bas Académique","Bas de l'Herboriste","Bas des Cinq Rivières","Bas des dunes","Bas des montagnes anciennes","Bas du Bateleur","Bas du Mineur","Bas pour femme","Bas pour homme","Basse vêture du Bouffon","Basse vêture du parfait gourmet","Béret du Cuisinier Itinérant","Bonnet cornu du Bouffon","Bonnet de Noël","Bonnet du bouffon - IRL des 10 ans","Bottes abyssales","Bottes Académiques","Bottes de Belle-saison","Bottes de fourrure","Bottes de l'Alchimiste","Bottes de l'Écumeur des Mers","Bottes de l'Explorateur d'Orient","Bottes de l'Ordre de la Sainte Boulasse","Bottes de l'Orfèvre","Bottes de la Grande steppe","Bottes de minuit","Bottes des Auspices","Bottes des montagnes anciennes","Bottes des Nobles Skanke","Bottes du Bateleur","Bottes du Colporteur","Bottes du condottière","Bottes du maraudeur","Bottes du marchand avisé","Bottes du Markland","Bottes du Mineur","Bottes rehaussées du parfait gourmet","Bottes scandinaves","Bottes verdoyantes","Bottines du Gantier-Parfumeur","Bracelets abyssaux","Braie des Nobles Skanke","Braies","Braies de l'Abeilleur","Braies de l'Écumeur des Mers","Braies des Auspices","Braies du condottière","Braies du gardien du nord","Braies du maraudeur","Braies du Markland","Braies du Quinteux","Brassards de l'Odyssée","Brassards du condottière","Brassards du maraudeur","Brassards scandinaves","Bustier","Cape","Cape Académique","Cape astrale","Cape céleste","Cape d'Astromancie","Cape d'hiver de Sibérie","Cape de l'Ordre de la Sainte Boulasse","Cape de partisan","Cape de rupin de Noël 1468","Cape de rupin de Noël 1472 (bleu)","Cape des Auspices","Cape des Gardes de Sa Majesté","Cape des neiges","Cape des Nobles Skanke","Cape du Bouffon","Cape du gardien du nord","Cape du Pillard","Cape en peau d'ours","Cape Peau de Baudet","Cape scandinave","Ceinture","Ceinture Abyssale","Ceinture Académique","Ceinture au Dragon","Ceinture d'Astromancie","Ceinture de l'Alchimiste","Ceinture de l'Ancien Temps","Ceinture de l'Écumeur des Mers","Ceinture de l'Explorateur d'Orient","Ceinture de l'Herboriste","Ceinture de l'Odyssée","Ceinture de l'Ordre de la Sainte Boulasse","Ceinture de la Grande steppe","Ceinture des dunes","Ceinture des montagnes anciennes","Ceinture des Nobles Skanke","Ceinture du Carnaval de Venise","Ceinture du Colporteur","Ceinture du Cuisinier Itinérant","Ceinture du Gantier-Parfumeur","Ceinture du Gardien des papillons","Ceinture du gardien du nord","Ceinture du maraudeur","Ceinture du Markland","Ceinture du Ménestrel","Ceinture du Mineur","Ceinture du Quinteux","Ceinture du teinturier","Ceinture du voyageur par Kantonka","Ceinture en soie","Ceinture Perse","Ceinture scandinave","Chapeau","Chapeau à bec de chansonnier","Chapeau de l'Abeilleur","Chapeau de l'Orfèvre","Chapeau de paille","Chapeau des Nobles Skanke","Chapeau du Bateleur","Chapeau du Colporteur","Chapeau du marchand avisé","Chapeau sorcier","Chausses de l'artisan","Chausses de l'Herboriste","Chausses du Gardien des papillons","Chausses du gardien du nord","Chausses du marchand avisé","Chausses orientales","Chaussons tricotés de Noël RK","Chaussures du voleur par Anaon","Chaussures Perses","Chemise","Chemise Académique","Chemise de l'Abeilleur","Chemise de l'Alchimiste","Chemise de l'Écumeur des Mers","Chemise de l'Explorateur d'Orient","Chemise de l'Herboriste","Chemise du Quinteux","Chemise en soie","Chemise en soie nordique","Chemise pour femme","Chemise pour homme","Coiffe","Coiffe d'Astromancie","Coiffe de Juge","Coiffe des dunes","Coiffe des Feuilles","Coiffe des montagnes anciennes","Coiffe du Gardien des Papillons","Coiffe du matin","Coiffe du Rencard Courtois","Coiffe égyptienne","Coiffe fermière","Coiffe orientale","Coiffe Procession d'Aristote","Col","Col de l'Abeilleur","Col de l'aventurier par Anaon","Devanteau de l'artisan","Foulard","Foulard de l'Alchimiste","Foulard de l'Explorateur d'Orient","Foulard des dunes","Gants Académiques","Gants de l'Alchimiste","Gants de l'Ordre de la Sainte Boulasse","Gants du Markland","Gants parfumés des Quatre Maisons","Gilet","Gilet de l'Alchimiste","Gilet de l'Explorateur d'Orient","Gilet de l'Herboriste","Gilet des dunes","Gilet des Nobles Skanke","Houppelande","Jupe","Mantel","Mantel de fourrure","Manteline du condottière","Paire de bottes","Paire de chausses","Pantalon de l'Alchimiste","Pantalon de l'Explorateur d'Orient","Pantalon de la Grande steppe","Pantalon en soie","Poulaines","Poulaines du Bouffon","Robe","Robe d'Astromancie","Robe de l'Ankou","Robe de l'Ordre de la Sainte Boulasse","Robe du Gantier-Parfumeur","Robe en soie","Robe Perse","Robe Procession d'Aristote","Robe XV par Grayne","Soubreveste du Ménestrel","Tablier","Tablier de l'Abeilleur","Tablier des Quatre Maisons","Tablier du Cuisinier Itinérant","Tablier du Mineur","Toque","Toque de la Grande steppe","Toque des Quatre Maisons","Toque du Maître Queux","Toque scandinave"]},{"category":"Bateaux","items":["Caraque marchande","Cogue marchande","Foncet","Mauvais marcheur","Nave génoise"]},{"category":"Outils de travail","items":["Barque","Charrette","Couteau","Grande échelle","Pelle","Seau cerclé","Teinture beige","Teinture blanche","Teinture bleue","Teinture cyan","Teinture grise","Teinture jaune","Teinture marron","Teinture mauve","Teinture noire","Teinture rouge","Teinture verte"]},{"category":"Bois et matériaux","items":["Lames de parquet","Serrure","Support en bois","Support en fer","Toiture en bois"]}];
-let selectedProduct="";
-const productKey=name=>String(name||"").trim().normalize("NFC").toLocaleLowerCase("fr");
-function drawProductFilter(rows){
- let select=$("productFilter"),list=$("productCatalogue"),known=new Set();
- if(!list.children.length){for(let group of PRODUCT_CATALOGUE)for(let name of group.items){let opt=el("option");opt.value=name;list.append(opt)}}
- select.replaceChildren();let all=el("option","Tous les produits");all.value="";select.append(all);
- function addGroup(label,items){let group=el("optgroup");group.label=label;for(let name of items){let key=productKey(name);if(!key||known.has(key))continue;known.add(key);let opt=el("option",name);opt.value=key;group.append(opt)}if(group.children.length)select.append(group)}
- for(let group of PRODUCT_CATALOGUE)addGroup(group.category,group.items);
- addGroup("Autres produits observés",rows.map(r=>String(r.product||"").trim()).sort((a,b)=>a.localeCompare(b,"fr")));
- if(selectedProduct&&!known.has(selectedProduct))selectedProduct="";select.value=selectedProduct;
-}
-const matchNormalize=s=>{let q=String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();return /^(?:[a-z]\s+)+[a-z]$/.test(q)?q.replace(/\s/g,''):q};
-const editCost=(a,b)=>{let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let row=[i];for(let j=1;j<=b.length;j++){let sub=a[i-1]===b[j-1]?0:/^[mn]$/.test(a[i-1])&&/^[mn]$/.test(b[j-1])?.4:1;row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+sub)}prev=row}return prev[b.length]};
-const matchScore=(name,query)=>{let n=matchNormalize(name),q=matchNormalize(query);if(!q)return Infinity;if(n.startsWith(q))return 0;let words=n.split(' '),idx=words.findIndex(w=>w.startsWith(q));if(idx>=0)return 1+idx/100;let aliases={'planche en bois':'planche de bois','planches en bois':'planche de bois','planches de bois':'planche de bois','supports en bois':'support en bois','couteaux':'couteau'};if(aliases[q]&&n===aliases[q])return 0;if(!q.includes(' ')&&q.length>=2&&q.length<=14){let first=words[0],dist=Math.min(...[q.length-1,q.length,q.length+1].filter(l=>l>0&&l<=first.length).map(l=>editCost(q,first.slice(0,l))));if(dist<=1)return 2+dist}return n.includes(q)?4:Infinity};
-
-function bindProductSearch(inputId,boxId,pick){
- let input=$(inputId),box=$(boxId),matches=[],active=-1;
- function hide(){box.hidden=true;input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");active=-1}
- function highlight(){Array.from(box.querySelectorAll("[role=option]")).forEach((el,i)=>el.setAttribute("aria-selected",String(i===active)));if(active>=0)input.setAttribute("aria-activedescendant",boxId+"-"+active);else input.removeAttribute("aria-activedescendant")}
- function choose(i){if(!matches[i])return;let name=matches[i];input.value=name;hide();pick(name)}
- function show(){let query=input.value.trim();if(!query){hide();return}
- matches=Array.from($("productFilter").options).filter(o=>o.value).map(o=>({name:o.textContent,score:matchScore(o.textContent,query)})).filter(x=>Number.isFinite(x.score)).sort((a,b)=>a.score-b.score||a.name.localeCompare(b.name,"fr")).slice(0,8).map(x=>x.name);
- box.replaceChildren();if(!matches.length){hide();return}active=0;
- matches.forEach((name,i)=>{let item=el("button",name);item.type="button";item.tabIndex=-1;item.id=boxId+"-"+i;item.setAttribute("role","option");item.onpointerdown=e=>e.preventDefault();item.onclick=()=>choose(i);box.append(item)});
- box.hidden=false;input.setAttribute("aria-expanded","true");highlight();
- }
- input.addEventListener("input",show);input.addEventListener("focus",show);input.addEventListener("blur",hide);
- input.addEventListener("keydown",e=>{if(e.key==="Escape"){hide();return}if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(box.hidden)show();else if(matches.length)active=(active+(e.key==="ArrowDown"?1:-1)+matches.length)%matches.length;if(!box.hidden){e.preventDefault();highlight();box.children[active]?.scrollIntoView({block:"nearest"})}return}if(e.key==="Enter"&&!box.hidden&&active>=0){e.preventDefault();choose(active)}});
-}
-function pickFilterProduct(name){selectedProduct=productKey(name);$("productFilter").value=selectedProduct;renderPrices(false)}
-$("productFilter").onchange=()=>{selectedProduct=$("productFilter").value;$("productSearch").value=selectedProduct?$("productFilter").selectedOptions[0].textContent:"";renderPrices(false)};
-bindProductSearch("productSearch","filterSuggestions",pickFilterProduct);
-bindProductSearch("product","entrySuggestions",()=>{});
-
-let selectedVillages=null;
-const villageKey=name=>String(name||"").trim().normalize("NFC").toLocaleLowerCase("fr");
-function villageNames(rows){let names=new Map();for(let v of rows){let key=villageKey(v.village);if(key&&!names.has(key))names.set(key,v.village.trim())}return new Map([...names].sort((a,b)=>a[1].localeCompare(b[1],"fr")))}
-function drawVillageOptions(names){let box=$("villageOptions");box.replaceChildren();if(selectedVillages!==null){selectedVillages=new Set([...selectedVillages].filter(k=>names.has(k)));if(names.size&&selectedVillages.size===names.size)selectedVillages=null}
- $("allVillages").disabled=$("noVillages").disabled=!names.size;
- if(!names.size){box.append(el("span","Aucun village disponible.","small"));return}
- for(let [key,name] of names){let label=el("label",undefined,"village-option"),input=el("input");input.type="checkbox";input.checked=selectedVillages===null||selectedVillages.has(key);input.onchange=()=>{if(selectedVillages===null)selectedVillages=new Set(names.keys());if(input.checked)selectedVillages.add(key);else selectedVillages.delete(key);if(selectedVillages.size===names.size)selectedVillages=null;renderPrices(false)};label.append(input,el("span",name));box.append(label)}
-}
-function updateVillageSummary(names){let count=selectedVillages===null?names.size:[...selectedVillages].filter(k=>names.has(k)).length;$("villageSummary").textContent="Villages affichés · "+(selectedVillages===null?"tous":count+" / "+names.size)}
-$("allVillages").onclick=()=>{selectedVillages=null;renderPrices()};
-$("noVillages").onclick=()=>{selectedVillages=new Set();renderPrices()};
-function renderPrices(rebuildFilter=true){let t=$("priceTable");t.replaceChildren();let all=allPrices(),names=villageNames(all);if(rebuildFilter){drawVillageOptions(names);drawProductFilter(all)}updateVillageSummary(names);let list=all.filter(v=>(selectedVillages===null||selectedVillages.has(villageKey(v.village)))&&(!selectedProduct||productKey(v.product)===selectedProduct));if(!list.length){t.append(!all.length?emptyBox("Aucune observation","Les observations partagées apparaîtront ici."):selectedVillages!==null&&!selectedVillages.size?emptyBox("Aucun village sélectionné","Cochez les villages à afficher."):emptyBox("Aucune observation correspondante","Changez le produit ou les villages affichés."));return}
- let table=el("table"),head=el("tr");["Produit","Village","Type","Prix de vente","Quantité","Total","Date","Actions"].forEach(x=>head.append(el("th",x)));let th=el("thead");th.append(head);table.append(th);let body=el("tbody");
- list.forEach(v=>{let tr=el("tr");tr.append(el("td",v.product),el("td",v.village),el("td",labels[v.kind]),el("td",fmt(v.price)+" écus"),el("td",v.quantity==null?"—":fmt(v.quantity)),el("td",v.quantity==null?"—":fmt(Math.round(Number(v.price)*100)*Number(v.quantity)/100)+" écus"),el("td",displayDate(v.observed)));let src=el("td");
- if(!v.remote){src.append(button("Supprimer",()=>{if(!confirm("Supprimer cette ancienne observation locale ?"))return;data.prices=data.prices.filter(x=>x.id!==v.id);save()}))}
- else if(v.mine){src.append(button("Modifier",()=>{setPriceEdit(v);msg("priceNotice","Modifiez les champs puis enregistrez.")}),button("Supprimer",()=>deleteOnlinePrice(v)))}
- tr.append(src);Array.from(tr.cells).forEach((cell,i)=>cell.dataset.label=["Produit","Village","Type","Prix de vente","Quantité","Total","Date","Actions"][i]);body.append(tr)});table.append(body);let wrap=el("div",undefined,"tablewrap");wrap.append(table);t.append(wrap)
-}
+function editPrice(v){editingPriceId=v.id;editingPriceRemote=!!v.remote;$("priceVillage").value=v.village;$("product").value=v.product;$("kind").value=v.kind;$("unitPrice").value=v.price;$("quantity").value=v.quantity??"";$("observed").value=v.observed;$("localPriceBtn").textContent=editingPriceRemote?"Enregistrer la modification en ligne":"Enregistrer la modification";$("shareBtn").hidden=editingPriceRemote;$("cancelPriceEdit").hidden=false;msg("priceNotice",editingPriceRemote?"Modification d’une observation partagée.":"Modification d’une observation locale.");$("priceForm").scrollIntoView({behavior:"smooth",block:"start"})}
+function cancelPriceEdit(){editingPriceId=null;editingPriceRemote=false;$("priceForm").reset();$("observed").value=today();$("localPriceBtn").textContent="Enregistrer ici";$("shareBtn").hidden=false;$("cancelPriceEdit").hidden=true}
+$("cancelPriceEdit").onclick=cancelPriceEdit;
+async function deletePrice(v){if(!confirm("Supprimer cette observation ? Cette action concerne tous les utilisateurs si elle est en ligne."))return;try{if(v.remote){let jwt=await token();await request("/rest/v1/observations?id=eq."+encodeURIComponent(v.id),{method:"DELETE",headers:{Authorization:"Bearer "+jwt}});await refresh()}else{data.prices=data.prices.filter(x=>x.id!==v.id);save()}if(editingPriceId===v.id)cancelPriceEdit();msg("priceNotice","Observation supprimée.")}catch(err){msg("priceNotice",err.message,true)}}
 $("domainForm").onsubmit=e=>{e.preventDefault();data.profile={person:$("person").value.trim(),village:$("village").value.trim(),fortune:Number($("fortune").value),assets:$("assets").value.trim()};save();go("dashboard")};
 let editingId=null;
 function previewDuration(){
-let n=Number($("duration").value),u=$("durationUnit").value;
-$("durationPreview").textContent=n>0?"Durée du cycle à enregistrer : "+durationLabel({duration:n,unit:u}):"Saisissez la durée de votre cycle.";
+ let n=Number($("duration").value),u=$("durationUnit").value;
+ $("durationPreview").textContent=n>0?"Durée du cycle à enregistrer : "+durationLabel({duration:n,unit:u}):"Saisissez la durée de votre cycle.";
 }
 function durationSettings(reset=false){
-let mine=$("simType").value==="Mine",unit=$("durationUnit"),duration=$("duration");
-if(reset){unit.value=mine?"heures":"jours";duration.value=1}
-unit.disabled=false;
-let wholeHours=mine&&unit.value==="heures";
-duration.min=wholeHours?"1":".01";duration.max=unit.value==="heures"?"24":"99999";duration.step=wholeHours?"1":".01";
-previewDuration();
+ let mine=$("simType").value==="Mine",unit=$("durationUnit"),duration=$("duration");
+ if(reset){unit.value=mine?"heures":"jours";duration.value=1}
+ unit.disabled=false;
+ let wholeHours=mine&&unit.value==="heures";
+ duration.min=wholeHours?"1":".01";duration.max=unit.value==="heures"?"24":"99999";duration.step=wholeHours?"1":".01";
+ previewDuration();
 }
 $("simType").onchange=()=>durationSettings();
 $("durationUnit").onchange=()=>durationSettings();
 $("duration").oninput=previewDuration;
 function editSim(s){
-editingId=s.id;$("activity").value=s.name;$("simType").value=s.type;
-$("durationUnit").value=s.duration!==undefined?s.unit:"jours";
-$("duration").value=s.duration??s.days;
-$("revenue").value=s.revenue;$("cost").value=s.cost;$("certainty").value=s.certainty;
-durationSettings();$("simSubmit").textContent="Enregistrer la modification";$("cancelEdit").hidden=false;
-msg("simNotice","Modification de la simulation.");go("sim");$("activity").focus();
+ editingId=s.id;$("activity").value=s.name;$("simType").value=s.type;
+ $("durationUnit").value=s.duration!==undefined?s.unit:"jours";
+ $("duration").value=s.duration??s.days;
+ $("revenue").value=s.revenue;$("cost").value=s.cost;$("certainty").value=s.certainty;
+ durationSettings();$("simSubmit").textContent="Enregistrer la modification";$("cancelEdit").hidden=false;
+ msg("simNotice","Modification de la simulation.");go("sim");$("activity").focus();
 }
 function cancelEdit(){editingId=null;$("simSubmit").textContent="Ajouter au comparatif";$("cancelEdit").hidden=true;msg("simNotice","")}
 $("cancelEdit").onclick=()=>{$("simForm").reset();cancelEdit();durationSettings(true);msg("simNotice","Modification annulée.")};
 $("simForm").onsubmit=e=>{e.preventDefault();let duration=+$("duration").value,unit=$("durationUnit").value,type=$("simType").value;if(!Number.isFinite(duration)||duration<=0||(unit==="heures"&&duration>24)||(type==="Mine"&&unit==="heures"&&(duration<1||!Number.isInteger(duration))))return;
-let entry={id:editingId||uid(),name:$("activity").value.trim(),type,revenue:+$("revenue").value,cost:+$("cost").value,duration,unit,certainty:$("certainty").value};
-if(editingId)data.sims=data.sims.map(s=>s.id===editingId?entry:s);else data.sims.push(entry);
-cancelEdit();save();msg("simNotice","Simulation enregistrée · durée du cycle : "+durationLabel(entry)+".")};
+ let entry={id:editingId||uid(),name:$("activity").value.trim(),type,revenue:+$("revenue").value,cost:+$("cost").value,duration,unit,certainty:$("certainty").value};
+ if(editingId)data.sims=data.sims.map(s=>s.id===editingId?entry:s);else data.sims.push(entry);
+ cancelEdit();save();msg("simNotice","Simulation enregistrée · durée du cycle : "+durationLabel(entry)+".")};
 $("example").onclick=()=>{cancelEdit();$("simType").value="Production";durationSettings(true);$("activity").value="Pain (exemple fictif)";$("revenue").value=24;$("cost").value=17;$("certainty").value="estimated"};
-async function request(path,opts={}){if(!connected())throw Error("Connexion non configurée.");let headers={"apikey":config.key,"Content-Type":"application/json",...(opts.headers||{})};let res=await fetch(config.url+path,{cache:"no-store",...opts,headers});let raw=await res.text();let obj;try{obj=raw?JSON.parse(raw):null}catch{obj=null}if(!res.ok)throw Error(obj?.message||obj?.msg||"Erreur de connexion ("+res.status+").");return obj}
+async function request(path,opts={}){if(!connected())throw Error("Connexion non configurée.");let headers={"apikey":config.key,"Content-Type":"application/json",...(opts.headers||{})};let res=await fetch(config.url+path,{...opts,headers});let raw=await res.text();let obj;try{obj=raw?JSON.parse(raw):null}catch{obj=null}if(!res.ok)throw Error(obj?.message||obj?.msg||"Erreur de connexion ("+res.status+").");return obj}
 async function token(){
-if(session?.access_token && session.expires_at>Date.now()/1000+60)return session.access_token;
-let s;
-if(session?.refresh_token)s=await request("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:session.refresh_token})});
-else s=await request("/auth/v1/signup",{method:"POST",body:"{}"});
-if(!s?.access_token)throw Error("Connexion anonyme indisponible.");session={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600)};write(SESSION,session);return session.access_token
+ if(session?.access_token && session.expires_at>Date.now()/1000+60)return session.access_token;
+ let s;
+ if(session?.refresh_token)s=await request("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:session.refresh_token})});
+ else s=await request("/auth/v1/signup",{method:"POST",body:"{}"});
+ if(!s?.access_token)throw Error("Connexion anonyme indisponible.");session={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600)};write(SESSION,session);return session.access_token
 }
-async function refresh(){let rows=[],offset=0;while(true){let page=await request("/rest/v1/observations?select=id,author_id,village,product,kind,price,quantity,observed&order=created_at.desc,id.desc&limit=200&offset="+offset);rows.push(...page);if(page.length<200)break;offset+=page.length}let authors=new Set(await manageableOwners());onlinePrices=[...new Map(rows.map(v=>[v.id,v])).values()].map(({author_id,...v})=>({...v,remote:true,mine:authors.has(author_id)}));render()}
+async function refresh(){let rows=await request("/rest/v1/observations?select=id,village,product,kind,price,quantity,observed&order=created_at.desc&limit=200");onlinePrices=rows.map(v=>({...v,remote:true}));render()}
 $("refresh").onclick=async()=>{try{await refresh();msg("priceNotice","Observations en ligne actualisées.")}catch(e){msg("priceNotice",e.message,true)}};
-$("priceForm").onsubmit=async e=>{e.preventDefault();let v={village:$("priceVillage").value.trim(),product:$("product").value.trim(),kind:$("kind").value,price:+$("unitPrice").value,quantity:$("quantity").value?+$("quantity").value:null,observed:$("observed").value};
-if(!v.village||!v.product){msg("priceNotice","Renseignez le village et le produit.",true);return}
-if(!["vente","rachat"].includes(v.kind)){msg("priceNotice","Choisissez Prix de vente ou Rachat mairie.",true);return}
-if(!connected()){msg("priceNotice","La connexion en ligne est indisponible.",true);return}
-let editing=editingPriceId;$("shareBtn").disabled=$("updatePrice").disabled=true;
-try{let jwt=await token();if(editing){let rows=await request("/rest/v1/observations?id=eq."+encodeURIComponent(editing),{method:"PATCH",headers:{Authorization:"Bearer "+jwt,Prefer:"return=representation"},body:JSON.stringify(v)});if(!rows?.length)throw Error("Modification refusée ou observation introuvable.")}
-else await request("/rest/v1/observations",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:JSON.stringify(v)});
-setPriceEdit(null);msg("priceNotice",editing?"Observation modifiée en ligne.":"Observation enregistrée en ligne.");try{await refresh()}catch{msg("priceNotice","Observation enregistrée en ligne. Actualisez pour la voir.")}}
-catch(err){msg("priceNotice",err.message,true)}finally{$("shareBtn").disabled=!connected();$("updatePrice").disabled=false}
-};
+$("priceForm").onsubmit=async e=>{e.preventDefault();let v={village:$("priceVillage").value.trim(),product:$("product").value.trim(),kind:$("kind").value,price:+$("unitPrice").value,quantity:$("quantity").value?+$("quantity").value:null,observed:$("observed").value};if(!v.village||!v.product){msg("priceNotice","Renseignez le village et le produit.",true);return}try{if(editingPriceId){if(editingPriceRemote){let jwt=await token();await request("/rest/v1/observations?id=eq."+encodeURIComponent(editingPriceId),{method:"PATCH",headers:{Authorization:"Bearer "+jwt,Prefer:"return=minimal"},body:JSON.stringify(v)});await refresh()}else{data.prices=data.prices.map(x=>x.id===editingPriceId?{...x,...v}:x);save()}cancelPriceEdit();msg("priceNotice","Observation modifiée.")}else if(e.submitter?.value==="share"){let jwt=await token();await request("/rest/v1/observations",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:JSON.stringify(v)});msg("priceNotice","Observation partagée.");try{await refresh()}catch{msg("priceNotice","Observation partagée. Actualisez pour la voir.")}}else{data.prices.push({...v,id:uid()});save();msg("priceNotice","Observation enregistrée sur cet appareil.")}}catch(err){msg("priceNotice",err.message,true)}};
+function fillConfig(){$("projectUrl").value=config?.url||"";$("publicKey").value=config?.key||""}
+$("configForm").onsubmit=e=>{e.preventDefault();let next={url:$("projectUrl").value.trim().replace(/\/$/,""),key:$("publicKey").value.trim()};let old=config;config=next;if(!connected()){config=old;msg("configNotice","Utilisez une URL Supabase et une clé sb_publishable_ valide.",true);return}session=null;write(SESSION,null);write(CONFIG,config);onlinePrices=[];render();msg("configNotice","Configuration enregistrée. Vérifiez la connexion dans Prix et besoins.")};
+$("disconnect").onclick=()=>{config={url:"",key:""};write(CONFIG,config);session=null;write(SESSION,null);onlinePrices=[];fillConfig();render();msg("configNotice","Partage désactivé sur cet appareil.")};
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=el("a");a.href=u;a.download="intendant-sauvegarde.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg("backupNotice","Sauvegarde exportée.")};
 $("import").onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let d=JSON.parse(await f.text());if(!d.profile||!Array.isArray(d.sims)||!Array.isArray(d.prices)||!Number.isFinite(d.profile.fortune)||d.profile.fortune<0||!d.sims.every(s=>typeof s.name==="string"&&Number.isFinite(s.revenue)&&Number.isFinite(s.cost)&&Number.isFinite(hours(s))&&hours(s)>0&&(s.duration===undefined||["heures","jours"].includes(s.unit)))||!d.prices.every(p=>typeof p.product==="string"&&typeof p.village==="string"&&p.kind in labels&&Number.isFinite(p.price)))throw Error();if(!confirm("Remplacer les données locales par cette sauvegarde ?"))return;data=d;save();msg("backupNotice","Sauvegarde importée.")}catch{msg("backupNotice","Fichier de sauvegarde invalide.",true)}finally{e.target.value=""}};
-async function manageableOwners(){
- if(!session)return [];
- try{let jwt=await token();return await request("/rest/v1/rpc/intendant_my_owners",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:"{}"})}
- catch{return [currentAuthor()].filter(Boolean)}
-}
-$("createPair").onclick=async()=>{
- let b=$("createPair");b.disabled=true;$("pairCode").textContent="";
- try{let jwt=await token();let code=await request("/rest/v1/rpc/intendant_create_pair",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:"{}"});
- $("pairCode").textContent="Code à saisir sur l’autre appareil : "+code;
- msg("pairNotice","Code créé. Ne le partagez qu’avec votre autre appareil.");
- }catch(e){msg("pairNotice",e.message,true)}finally{b.disabled=false}
-};
-$("pairForm").onsubmit=async e=>{e.preventDefault();let b=e.submitter;if(b)b.disabled=true;
- try{let code=$("pairInput").value.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(code))throw Error("Le code doit être complet.");
- let jwt=await token();await request("/rest/v1/rpc/intendant_redeem_pair",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:JSON.stringify({p_code:code})});
- $("pairInput").value="";await refresh();msg("pairNotice","Appareils reliés. Retrouvez les boutons dans Prix et besoins.");
- }catch(err){msg("pairNotice",err.message,true)}finally{if(b)b.disabled=false}
-};
-$("revokePairs").onclick=async()=>{
- if(!confirm("Retirer aux autres appareils l’accès aux observations publiées depuis cet appareil ?"))return;
- let b=$("revokePairs");b.disabled=true;
- try{let jwt=await token();await request("/rest/v1/rpc/intendant_revoke_devices",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:"{}"});
- $("pairCode").textContent="";msg("pairNotice","Les accès liés à cet appareil ont été retirés.");
- }catch(e){msg("pairNotice",e.message,true)}finally{b.disabled=false}
-};
-$("observed").value=today();durationSettings(true);render();
+$("observed").value=today();durationSettings(true);fillConfig();render();
 if(connected())refresh().catch(()=>msg("priceNotice","Le partage est configuré, mais le serveur est indisponible.",true));
 </script>
 </body>
