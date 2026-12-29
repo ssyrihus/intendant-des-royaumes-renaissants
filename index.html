@@ -78,7 +78,7 @@
 <div class="card panel" style="margin-top:17px"><h2>Comparatif</h2><div id="simTable"></div></div>
 </section>
 <section id="prices" class="page" hidden>
-<div class="head"><div><div class="eyebrow">Échanges entre joueurs</div><h1>Prix et besoins</h1><p class="intro">Notez une observation locale ou partagez-la lorsque le service en ligne est configuré.</p></div></div>
+<div class="head"><div><div class="eyebrow">Échanges entre joueurs</div><h1>Prix et besoins</h1><p class="intro">Enregistrez une observation en ligne pour la partager avec les joueurs.</p></div></div>
 <div class="card panel"><h2 id="priceHeading" style="margin-bottom:14px">Ajouter une observation</h2>
 <form id="priceForm"><div class="fields">
 <label>Village<input id="priceVillage" required maxlength="70" placeholder="Saint-Lizier"></label>
@@ -87,7 +87,7 @@
 <label>Prix unitaire (écus)<input id="unitPrice" type="number" min="0" max="999999" step=".01" required></label>
 <label>Quantité (facultative)<input id="quantity" type="number" min="1" max="999999" step="1"></label>
 <label>Observé le<input id="observed" type="date" required></label>
-</div><div class="actions"><button class="btn primary" id="localPriceBtn" value="local" name="saveMode">Enregistrer ici</button><button class="btn" value="share" name="saveMode" id="shareBtn" disabled>Partager en ligne</button><button class="btn primary" value="edit" name="saveMode" id="updatePrice" hidden>Enregistrer les modifications</button><button class="btn" type="button" id="cancelPriceEdit" hidden>Annuler</button></div></form>
+</div><div class="actions"><button class="btn primary" type="submit" id="shareBtn" disabled>Enregistrer en ligne</button><button class="btn primary" value="edit" name="saveMode" id="updatePrice" hidden>Enregistrer les modifications</button><button class="btn" type="button" id="cancelPriceEdit" hidden>Annuler</button></div></form>
 <p class="notice" id="priceNotice" role="status"></p></div>
 <div class="card panel" style="margin-top:17px"><div class="sectionhead"><h2>Observations</h2><button class="btn" id="refresh" disabled>Actualiser en ligne</button></div><div id="priceTable"></div><p class="small" style="margin-top:10px">Vous pouvez modifier ou supprimer les observations en ligne publiées depuis ce navigateur. Les prix sont déclaratifs. Vérifiez le marché du jeu avant toute décision.</p></div>
 </section>
@@ -152,7 +152,7 @@ function currentAuthor(){try{let part=session?.access_token?.split(".")[1];if(!p
 function setPriceEdit(v){
  editingPriceId=v?.id||null;
  $("priceHeading").textContent=v?"Modifier l’observation en ligne":"Ajouter une observation";
- $("localPriceBtn").hidden=$("shareBtn").hidden=!!v;
+ $("shareBtn").hidden=!!v;
  $("updatePrice").hidden=$("cancelPriceEdit").hidden=!v;
  if(v){$("priceVillage").value=v.village;$("product").value=v.product;$("kind").value=v.kind;$("unitPrice").value=v.price;$("quantity").value=v.quantity??"";$("observed").value=v.observed;go("prices");$("priceHeading").scrollIntoView({behavior:"smooth",block:"start"});$("priceVillage").focus({preventScroll:true})}
  else{$("priceForm").reset();$("observed").value=today();$("priceVillage").value=data.profile.village||""}
@@ -211,11 +211,14 @@ if(!s?.access_token)throw Error("Connexion anonyme indisponible.");session={acce
 }
 async function refresh(){let rows=await request("/rest/v1/observations?select=id,author_id,village,product,kind,price,quantity,observed&order=created_at.desc&limit=200");let author=currentAuthor();onlinePrices=rows.map(({author_id,...v})=>({...v,remote:true,mine:!!author&&author_id===author}));render()}
 $("refresh").onclick=async()=>{try{await refresh();msg("priceNotice","Observations en ligne actualisées.")}catch(e){msg("priceNotice",e.message,true)}};
-$("priceForm").onsubmit=async e=>{e.preventDefault();let v={id:uid(),village:$("priceVillage").value.trim(),product:$("product").value.trim(),kind:$("kind").value,price:+$("unitPrice").value,quantity:$("quantity").value?+$("quantity").value:null,observed:$("observed").value};
+$("priceForm").onsubmit=async e=>{e.preventDefault();let v={village:$("priceVillage").value.trim(),product:$("product").value.trim(),kind:$("kind").value,price:+$("unitPrice").value,quantity:$("quantity").value?+$("quantity").value:null,observed:$("observed").value};
 if(!v.village||!v.product){msg("priceNotice","Renseignez le village et le produit.",true);return}
-if(e.submitter?.value==="edit"){if(!editingPriceId)return;try{let jwt=await token();let {id,...payload}=v;let rows=await request("/rest/v1/observations?id=eq."+encodeURIComponent(editingPriceId),{method:"PATCH",headers:{Authorization:"Bearer "+jwt,Prefer:"return=representation"},body:JSON.stringify(payload)});if(!rows?.length)throw Error("Modification refusée ou observation introuvable.");setPriceEdit(null);msg("priceNotice","Observation modifiée en ligne.");try{await refresh()}catch{msg("priceNotice","Modification enregistrée. Actualisez pour la voir.")}}catch(err){msg("priceNotice",err.message,true)}return}
-if(e.submitter?.value==="share"){try{let jwt=await token();let {id,...payload}=v;await request("/rest/v1/observations",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:JSON.stringify(payload)});msg("priceNotice","Observation partagée.");try{await refresh()}catch{msg("priceNotice","Observation partagée. Actualisez pour la voir.")}}catch(err){msg("priceNotice",err.message,true)}}
-else{data.prices.push(v);save();msg("priceNotice","Observation enregistrée sur cet appareil.")}
+if(!connected()){msg("priceNotice","La connexion en ligne est indisponible.",true);return}
+let editing=editingPriceId;$("shareBtn").disabled=$("updatePrice").disabled=true;
+try{let jwt=await token();if(editing){let rows=await request("/rest/v1/observations?id=eq."+encodeURIComponent(editing),{method:"PATCH",headers:{Authorization:"Bearer "+jwt,Prefer:"return=representation"},body:JSON.stringify(v)});if(!rows?.length)throw Error("Modification refusée ou observation introuvable.")}
+else await request("/rest/v1/observations",{method:"POST",headers:{Authorization:"Bearer "+jwt},body:JSON.stringify(v)});
+setPriceEdit(null);msg("priceNotice",editing?"Observation modifiée en ligne.":"Observation enregistrée en ligne.");try{await refresh()}catch{msg("priceNotice","Observation enregistrée en ligne. Actualisez pour la voir.")}}
+catch(err){msg("priceNotice",err.message,true)}finally{$("shareBtn").disabled=!connected();$("updatePrice").disabled=false}
 };
 function fillConfig(){$("projectUrl").value=config?.url||"";$("publicKey").value=config?.key||""}
 $("configForm").onsubmit=e=>{e.preventDefault();let next={url:$("projectUrl").value.trim().replace(/\/$/,""),key:$("publicKey").value.trim()};let old=config;config=next;if(!connected()){config=old;msg("configNotice","Utilisez une URL Supabase et une clé sb_publishable_ valide.",true);return}session=null;write(SESSION,null);write(CONFIG,config);onlinePrices=[];render();msg("configNotice","Configuration enregistrée. Vérifiez la connexion dans Prix et besoins.")};
