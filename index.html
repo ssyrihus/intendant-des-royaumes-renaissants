@@ -114,6 +114,7 @@ let data=read(STORE,empty()), config=read(CONFIG,PUBLIC_CONFIG), session=read(SE
 if(!data.profile||!Array.isArray(data.sims)||!Array.isArray(data.prices))data=empty();
 const fmt=n=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:2});
 const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function displayDate(value){let m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||"");return m?m[3]+" "+m[2]+" "+m[1]:value||"—"}
 const uid=()=>globalThis.crypto?.randomUUID?.()??Date.now()+"-"+Math.random().toString(36).slice(2);
 const el=(tag,txt,cls)=>{let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
 function msg(id,t,err=false){$(id).textContent=t;$(id).className="notice"+(err?" error":"")}
@@ -145,7 +146,7 @@ function renderSims(list){let t=$("simTable");t.replaceChildren();if(!list.lengt
 list.forEach(s=>{let row=el("div",undefined,"row"),left=el("div");left.append(el("strong",s.name),el("div","Durée du cycle : "+durationLabel(s),"sub"),el("div",s.type+" · "+(s.certainty==="confirmed"?"Revenu confirmé":"Revenu estimé"),"sub"));let right=el("div");right.style.textAlign="right";let gain=hourlyGain(s);right.append(el("strong",fmt(gain)+" écus/h",gain<0?"negative":"positive"),el("div",fmt(s.revenue-s.cost)+" écus / cycle","sub"),button("Modifier",()=>editSim(s)),button("Retirer",()=>{data.sims=data.sims.filter(x=>x.id!==s.id);if(editingId===s.id)cancelEdit();save()}));row.append(left,right);t.append(row)})}
 const labels={besoin:"Besoin d’achat",rachat:"Rachat mairie",vente:"Vente"};
 function allPrices(){return [...data.prices,...onlinePrices].sort((a,b)=>b.observed.localeCompare(a.observed))}
-function priceRow(v){let r=el("div",undefined,"row"),l=el("div");l.append(el("strong",v.product),el("div",v.village+" · "+labels[v.kind]+" · "+v.observed,"sub"));r.append(l,el("strong",fmt(v.price)+" écus"));return r}
+function priceRow(v){let r=el("div",undefined,"row"),l=el("div");l.append(el("strong",v.product),el("div",v.village+" · "+labels[v.kind]+" · "+displayDate(v.observed),"sub"));r.append(l,el("strong",fmt(v.price)+" écus"));return r}
 let editingPriceId=null;
 function currentAuthor(){try{let part=session?.access_token?.split(".")[1];if(!part)return null;return JSON.parse(atob(part.replace(/-/g,"+").replace(/_/g,"/"))).sub||null}catch{return null}}
 function setPriceEdit(v){
@@ -163,7 +164,7 @@ async function deleteOnlinePrice(v){
 }
 function renderPrices(){let t=$("priceTable");t.replaceChildren();let list=allPrices();if(!list.length){t.append(emptyBox("Aucune observation","Les observations locales et partagées apparaîtront ici."));return}
  let table=el("table"),head=el("tr");["Produit / village","Type","Prix de vente","Quantité","Total","Date","Source"].forEach(x=>head.append(el("th",x)));let th=el("thead");th.append(head);table.append(th);let body=el("tbody");
- list.forEach(v=>{let tr=el("tr");tr.append(el("td",v.product+" · "+v.village),el("td",labels[v.kind]),el("td",fmt(v.price)+" écus"),el("td",v.quantity==null?"—":fmt(v.quantity)),el("td",v.quantity==null?"—":fmt(Math.round(Number(v.price)*100)*Number(v.quantity)/100)+" écus"),el("td",v.observed));let src=el("td",v.remote?"En ligne":"Local");
+ list.forEach(v=>{let tr=el("tr");tr.append(el("td",v.product+" · "+v.village),el("td",labels[v.kind]),el("td",fmt(v.price)+" écus"),el("td",v.quantity==null?"—":fmt(v.quantity)),el("td",v.quantity==null?"—":fmt(Math.round(Number(v.price)*100)*Number(v.quantity)/100)+" écus"),el("td",displayDate(v.observed)));let src=el("td",v.remote?"En ligne":"Local");
  if(!v.remote){src.append(el("br"),button("Retirer",()=>{data.prices=data.prices.filter(x=>x.id!==v.id);save()}))}
  else if(v.mine){src.append(el("br"),button("Modifier",()=>{setPriceEdit(v);msg("priceNotice","Modifiez les champs puis enregistrez.")}),button("Supprimer",()=>deleteOnlinePrice(v)))}
  tr.append(src);body.append(tr)});table.append(body);let wrap=el("div",undefined,"tablewrap");wrap.append(table);t.append(wrap)
