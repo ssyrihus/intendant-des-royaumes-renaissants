@@ -282,8 +282,8 @@ const draw=()=>{const ts=towns();drawTowns(ts);if(!ts.some(t=>norm(t.name)===sel
  drawDeals();drawEntry();drawAccount()};
 const PG=[['villes','Villes'],['routes','Routes'],['releve','Relever un marché'],['affaires','Bonnes affaires'],['courrier','Courrier'],['compte','Compte']];
 const go=(p,push=true)=>{if(p==='ajout'){p='routes';$('d-villes').open=true}page=PG.some(x=>x[0]===p)?p:'villes';PG.forEach(([k])=>$('p-'+k).hidden=k!==page);$('nav').innerHTML=PG.map(([k,n])=>`<button data-page="${k}"${k===page?' aria-current="page"':''}>${n}</button>`).join('');if(push&&location.hash!=='#'+page)location.hash=page};
-let editing=null;
-const reset=()=>{editing=null;$('add').textContent='Ajouter';for(const i of['prod','price','qty'])$(i).value=''};
+let editing=null,retour='';
+const reset=()=>{editing=null;retour='';$('add').textContent='Ajouter';for(const i of['prod','price','qty'])$(i).value=''};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.town){sel=d.town;draw();go('villes')}
  else if(d.page){if(d.page==='courrier'&&!$('letter').value)write(HOME);if(d.page==='releve'&&!$('town').value&&sel)$('town').value=towns().find(t=>norm(t.name)===sel)?.name||'';drawEntry();go(d.page)}
@@ -294,14 +294,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.del){const r=S.rows.find(x=>x.id===d.del);if(!r)return;const ids=S.rows.filter(x=>norm(x.town)===norm(r.town)&&x.kind===r.kind&&norm(x.prod)===norm(r.prod)).map(x=>x.id);act(()=>change(db.from('releves').update({supprime_le:new Date().toISOString()}).in('id',ids))).then(k=>{if(!k)return;if(ids.includes(editing))reset();toast(r.prod+' mis à la corbeille.',()=>act(()=>change(db.from('releves').update({supprime_le:null}).in('id',ids))))})}
  else if(d.back)act(()=>change(db.from('releves').update({supprime_le:null}).eq('id',d.back)))
  else if(d.yes||d.no)act(async()=>{ok(await db.rpc('decider',{joueur:d.yes||d.no,accepter:!!d.yes}))}).then(()=>go(page,false))
- else if(d.edit){const r=S.rows.find(x=>x.id==d.edit);if(!r)return;editing=r.id;$('town').value=r.town;$('date').value=r.date;$('kind').value=r.kind;$('prod').value=r.prod;$('price').value=r.price===null?'':String(r.price).replace('.',',');$('qty').value=r.qty??'';$('add').textContent='Enregistrer';drawEntry();go('releve');$('price').focus()}});
+ else if(d.edit){const r=S.rows.find(x=>x.id==d.edit);if(!r)return;editing=r.id;if(page!=='releve')retour=page;$('town').value=r.town;$('date').value=r.date;$('kind').value=r.kind;$('prod').value=r.prod;$('price').value=r.price===null?'':String(r.price).replace('.',',');$('qty').value=r.qty??'';$('add').textContent='Enregistrer';drawEntry();go('releve');$('price').focus()}});
 $('form').onsubmit=async e=>{e.preventDefault();const p=num($('price').value),q=num($('qty').value),d=$('date').value||iso(new Date()),t=$('town').value.trim(),typed=$('prod').value.trim(),pr=known().get(key(typed))||typed;
  const er=!t||!pr?'Indiquez la ville et le produit.':Number.isNaN(p)?'Le prix doit être un nombre, par exemple 12,50.':q!==null&&(!Number.isInteger(q)||q<1)?'La quantité doit être un nombre entier.':d>iso(new Date())?'La date est dans le futur.':'';
  $('err').textContent=er;if(er)return;
  const r={town:towns().find(x=>norm(x.name)===norm(t))?.name||t,date:d,kind:$('kind').value,prod:pr,price:p,qty:q};
  const same=S.rows.filter(x=>x.date===r.date&&x.kind===r.kind&&norm(x.town)===norm(r.town)&&norm(x.prod)===norm(r.prod)),id=editing??same[0]?.id,extra=same.filter(x=>x.id!==id).map(x=>x.id);
  const k=await act(async()=>{if(id)await change(db.from('releves').update(r).eq('id',id));else await change(db.from('releves').insert(r));if(extra.length)await change(db.from('releves').update({supprime_le:new Date().toISOString()}).in('id',extra))});
- if(!k)return;sel=norm(t);closeFin();reset();draw();toast(pr+' noté à '+r.town+'.');$('prod').focus()};
+ if(!k)return;const fait=editing!==null,vers=retour;sel=norm(t);closeFin();reset();draw();toast(pr+(fait?' modifié à ':' noté à ')+r.town+'.');if(vers)go(vers);else $('prod').focus()};
 $('ra').onchange=$('rb').onchange=()=>{CA.step=0;CA.pose=null;drawTrip();chemin();montre()};$('rf').oninput=drawRlist;$('cf').onchange=()=>{$('road').scrollLeft=0;cf=$('cf').value;try{localStorage.setItem('carnet-comte',cf)}catch{}draw()};
 $('rform').onsubmit=async e=>{e.preventDefault();const N=new Map(allNames().map(n=>[norm(n),n])),nm=i=>{const v=$(i).value.trim().replace(/\s+/g,' ');return N.get(norm(v))||v},a=nm('r1'),b=nm('r2'),n=num($('rn').value);
  const same=S.routes.find(x=>x.id!==redit&&[norm(x.a),norm(x.b)].sort().join('|')===[norm(a),norm(b)].sort().join('|'));
