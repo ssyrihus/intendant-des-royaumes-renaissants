@@ -230,7 +230,7 @@ let data=read(STORE,empty()), config=PUBLIC_CONFIG, session=read(SESSION,null), 
 if(!data.profile||!Array.isArray(data.sims)||!Array.isArray(data.prices))data=empty();
 const fmt=n=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:2});
 const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-function displayDate(value){let m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||"");return m?m[3]+" "+m[2]+" "+m[1]:value||"—"}
+function displayDate(value){let m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||"");return m?m[3]+"/"+m[2]+"/"+m[1]:value||"—"}
 const uid=()=>globalThis.crypto?.randomUUID?.()??Date.now()+"-"+Math.random().toString(36).slice(2);
 const el=(tag,txt,cls)=>{let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
 function msg(id,t,err=false){$(id).textContent=t;$(id).className="notice"+(err?" error":"")}
