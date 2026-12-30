@@ -360,9 +360,10 @@ msg("simNotice","Modification de la simulation.");go("sim");$("activity").focus(
 function cancelEdit(){editingId=null;$("simSubmit").textContent="Ajouter au comparatif";$("cancelEdit").hidden=true;msg("simNotice","")}
 $("cancelEdit").onclick=()=>{$("simForm").reset();cancelEdit();durationSettings(true);msg("simNotice","Modification annulée.")};
 $("simForm").onsubmit=e=>{e.preventDefault();let duration=+$("duration").value,unit=$("durationUnit").value,type=$("simType").value;if(!Number.isFinite(duration)||duration<=0||(unit==="heures"&&duration>24)||(type==="Mine"&&unit==="heures"&&(duration<1||!Number.isInteger(duration))))return;
-let entry={id:editingId||uid(),name:$("activity").value.trim(),type,revenue:+$("revenue").value,cost:+$("cost").value,duration,unit,certainty:$("certainty").value};
+let draft={activity:$("activity").value,type,revenue:$("revenue").value,cost:$("cost").value,duration:$("duration").value,unit:$("durationUnit").value,certainty:$("certainty").value};
+let entry={id:editingId||uid(),name:draft.activity.trim(),type,revenue:+draft.revenue,cost:+draft.cost,duration,unit,certainty:draft.certainty};
 if(editingId)data.sims=data.sims.map(s=>s.id===editingId?entry:s);else data.sims.push(entry);
-cancelEdit();save();msg("simNotice","Simulation enregistrée · durée du cycle : "+durationLabel(entry)+".")};
+cancelEdit();save();$("activity").value=draft.activity;$("simType").value=draft.type;$("revenue").value=draft.revenue;$("cost").value=draft.cost;$("duration").value=draft.duration;$("durationUnit").value=draft.unit;$("certainty").value=draft.certainty;durationSettings();msg("simNotice","Simulation enregistrée · les champs restent remplis · durée du cycle : "+durationLabel(entry)+".")};
 $("example").onclick=()=>{cancelEdit();$("simType").value="Production";durationSettings(true);$("activity").value="Pain (exemple fictif)";$("revenue").value=24;$("cost").value=17;$("certainty").value="estimated"};
 async function request(path,opts={}){if(!connected())throw Error("Connexion non configurée.");let headers={"apikey":config.key,"Content-Type":"application/json",...(opts.headers||{})};let res=await fetch(config.url+path,{cache:"no-store",...opts,headers});let raw=await res.text();let obj;try{obj=raw?JSON.parse(raw):null}catch{obj=null}if(!res.ok)throw Error(obj?.message||obj?.msg||"Erreur de connexion ("+res.status+").");return obj}
 async function token(){
