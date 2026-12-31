@@ -91,6 +91,9 @@ hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
 @media(max-width:640px){#rl .line.ck{padding-left:8px}.gv{padding-left:4px}.cb{grid-column:1/-1}.town{width:136px}.line{grid-template-columns:minmax(0,1fr) auto}.line>:last-child{grid-column:1/-1}.line.ck{grid-template-columns:auto minmax(0,1fr) auto}.line.ck>:last-child{grid-column:2/-1}.deal{grid-template-columns:minmax(0,1fr)}.hero{background-position:12% 40%}}
 .pli.cah{border:1px solid var(--ink);background:#fbf1d680;padding:2px 18px;margin-top:14px}.cah[open]{padding-bottom:16px}.cah summary small{display:block;font:17px Garamond,serif;color:var(--soft);padding-left:22px}
 *{scrollbar-width:thin;scrollbar-color:#d9a94a #0f1f38}.vlist,#plist,#letter{scrollbar-color:#8d6b3c #ecd9ae}
+/* Villes repliables dans « Relever un marché » */
+.vp{border-top:1px solid var(--rule)}.gc+.vp{border-top:0}.vp summary{font:21px/1.3 Fell,serif;padding:12px 0 10px 14px;cursor:pointer}.vp summary::marker{color:var(--wax)}.vp summary:hover{color:var(--wax)}.vp summary>small:last-child{font:17px Garamond,serif;color:var(--soft);margin-left:12px}.vp .dw{color:var(--soft)}
+@media(max-width:640px){.vp summary{padding-left:4px}.vp summary>small:last-child{display:block;margin-left:20px}}
 /* Fond bleu des Royaumes, grille en losanges */
 body{background:#080e17 linear-gradient(#2a659c,#133e68 26%,#0f1f38 62%,#080e17) no-repeat}
 .hero{border-bottom-color:#080e17;box-shadow:inset 0 -60px 60px -40px #080e17b0}
@@ -235,9 +238,10 @@ const drawDeals=()=>{const cap=num($('budget').value),bad=Number.isNaN(cap),l=de
 const same=(a,b)=>a.id===b.id||a.price===null&&b.price!==null&&cle(a)===cle(b)&&a.date<=b.date;
 const drawCk=()=>{const n=cks.size;$('finbar').hidden=!n;$('finn').textContent=n+(n>1?' marchés cochés':' marché coché')};
 // Tous les marchés de toutes les villes, rangés par comté puis par ville, capitale en tête.
+const plis=new Set();
 const drawEntry=()=>{$('teff').hidden=!$('town').value;const all=current(),K=$('rk').value;for(const id of cks)if(!all.some(r=>r.id===id))cks.delete(id);
  const de=t=>all.filter(r=>norm(r.town)===norm(t.name)&&(!K||r.kind===K)).sort((a,b)=>b.kind.localeCompare(a.kind)||a.prod.localeCompare(b.prod,'fr')||parPrix(a,b));
- $('rfil').hidden=!all.length;$('rl').innerHTML=parComte(towns()).map(g=>({g,v:g.v.map(t=>[t,de(t)]).filter(x=>x[1].length)})).filter(x=>x.v.length).map(x=>`<li class="grh gc">${esc(x.g.nom)}</li>`+x.v.map(([t,l])=>`<li class="gv">${esc(t.name)}${short(t)}</li>`+l.map(r=>line(r,true)).join('')).join('')).join('')||none('Rien pour l’instant.');drawCk()};
+ $('rfil').hidden=!all.length;$('rl').innerHTML=parComte(towns()).map(g=>({g,v:g.v.map(t=>[t,de(t)]).filter(x=>x[1].length)})).filter(x=>x.v.length).map(x=>`<li class="grh gc">${esc(x.g.nom)}</li>`+x.v.map(([t,l])=>{const k=norm(t.name),L=l.map(r=>line(r,true)).join('');if(l.length<2)return`<li class="gv">${esc(t.name)}${short(t)}</li>`+L;const v=l.filter(r=>r.kind==='v').length,b=l.length-v,c=l.filter(r=>cks.has(r.id)).length;return`<li class="vp"><details data-vp="${esc(k)}"${plis.has(k)?' open':''}><summary>${esc(t.name)}${short(t)}<small>${[v?v+' en vente':'',b?b+' recherché'+(b>1?'s':''):''].filter(Boolean).join(', ')}<span data-vc>${c?', '+c+' coché'+(c>1?'s':''):''}</span></small></summary><ul>${L}</ul></details></li>`}).join('')).join('')||none('Rien pour l’instant.');drawCk()};
 const plein=x=>x.price!==null&&x.qty!==null,ouverts=new Set(['cours']);let aEffacer=null;
 const somme=L=>{const tot=L.filter(plein).reduce((t,x)=>t+x.price*x.qty,0),flou=L.filter(x=>!plein(x)).length;return L.length?`<div class="box jt"><div><small>Marchés terminés</small><b>${L.length}</b></div><div><small>Total échangé</small><b>${ecus(tot)}</b></div></div>${flou?`<p class="soft">${flou} marché${flou>1?'s':''} sans prix ou sans quantité, non compté${flou>1?'s':''} dans le total.</p>`:''}`:''};
 const lignesJ=(L,ouvert)=>L.map((x,i)=>(i&&L[i-1].date===x.date?'':`<li class="grh">${jour(x.date)}</li>`)+`<li class="line"><div><b>${esc(x.town)} a ${x.sens==='achat'?'acheté':'vendu'} ${x.qty===null?'':x.qty+' × '}${esc(x.prod)}${x.autre?' à '+esc(x.autre):''}</b><small>${x.price===null?'prix inconnu':ecus(x.price)+' l’unité'}${x.autre?'':x.sens==='achat'?', vendeur inconnu':', acheteur inconnu'}${x.auteur?', noté par '+esc(x.auteur):''}</small></div><div class="pr">${plein(x)?ecus(x.price*x.qty):''}</div><div>${ouvert?`<button class="btn lt" data-jdel="${x.id}">Annuler</button>`:''}</div></li>`).join('');
@@ -426,7 +430,9 @@ $('plist').onmousedown=e=>e.preventDefault();$('plist').onclick=e=>{const o=e.ta
 const closeFin=()=>{$('fin').hidden=true;$('finl').innerHTML='';$('finerr').textContent=''};
 const coches=()=>current().filter(r=>cks.has(r.id));
 $('rk').onchange=drawEntry;
-$('rl').onchange=e=>{const c=e.target.closest('[data-ck]');if(!c)return;c.checked?cks.add(c.dataset.ck):cks.delete(c.dataset.ck);closeFin();drawCk()};
+// Villes dépliées : on s'en souvient quand la liste se redessine.
+$('rl').addEventListener('toggle',e=>{const k=e.target.dataset?.vp;if(k)e.target.open?plis.add(k):plis.delete(k)},true);
+$('rl').onchange=e=>{const c=e.target.closest('[data-ck]');if(!c)return;c.checked?cks.add(c.dataset.ck):cks.delete(c.dataset.ck);const D=c.closest('[data-vp]');if(D){const n=D.querySelectorAll('[data-ck]:checked').length;D.querySelector('[data-vc]').textContent=n?', '+n+' coché'+(n>1?'s':''):''}closeFin();drawCk()};
 // Un acheteur et un vendeur cochés pour le même produit font un seul marché.
 let lots=[];
 const paires=()=>{const C=coches(),V=C.filter(r=>r.kind==='v'),L=C.filter(r=>r.kind==='b').map(r=>{const i=V.findIndex(v=>norm(v.prod)===norm(r.prod)&&norm(v.town)!==norm(r.town));return{r,x:i<0?null:V.splice(i,1)[0]}});return[...L,...V.map(r=>({r,x:null}))]};
@@ -436,6 +442,7 @@ const caseQ=l=>$('finl').querySelector(`[data-i="${lots.indexOf(l)}"] [data-f=qt
 // Ce qui reste sur une ligne, une fois ôté ce qu'y prennent les autres marchés cochés. null : quantité inconnue.
 const resteDe=(l,o)=>o.qty===null?null:lots.reduce((n,m,j)=>{if(m===l||m.o?.id!==o.id||!$('jc'+j)?.checked)return n;const q=num(caseQ(m).value);return q===null?0:Math.max(0,n-(q||0))},o.qty);
 // « n'a pas de miche de pain à vendre », « n'a plus que 6 » : un vendeur ne peut pas céder plus qu'il n'a.
+const deVille=n=>/^le /i.test(n)?'du '+n.slice(3):(/^[aeiou]/.test(key(n))?'d’':'de ')+n;
 const deProd=p=>(/^([aeiou]|hy)/.test(key(p))?'d’':'de ')+p.charAt(0).toLowerCase()+p.slice(1);
 const manque1=(ville,prod,reste,pris)=>reste===0&&!pris?`${ville} n’a pas ${deProd(prod)} à vendre.`:reste===0?`${ville} n’a plus ${deProd(prod)} à vendre : un autre marché coché prend déjà tout.`:`${ville} n’a que ${reste} × ${prod} à vendre.`;
 const poseFace=(i,C,o)=>{const l=lots[i],ville=$('jv'+i).value,coche=$('jc'+i)?.checked??true,det=x=>(x.qty===null?'quantité inconnue':x.qty)+(x.price===null?'':' à '+ecus(x.price));l.o=o;l.C=C;
@@ -443,7 +450,7 @@ const poseFace=(i,C,o)=>{const l=lots[i],ville=$('jv'+i).value,coche=$('jc'+i)?.
  const vend=o.kind==='v',reste=resteDe(l,o),voulu=l.main===undefined?l.r.qty:l.main;let mot='';
  // Jamais plus que ce qui reste en face.
  if(reste===0){mot=vend?manque1(o.town,o.prod,0,true):'Un autre marché coché couvre déjà toute cette demande.';if(vend)caseQ(l).value=0}
- else if(!Number.isNaN(voulu)){const q=reste===null?voulu:voulu===null?reste:Math.min(voulu,reste);caseQ(l).value=q??'';if(voulu!==null&&q<voulu)mot=vend?`Quantité mise à ${q} : c’est tout ce qui reste à ce vendeur de ${o.town}.`:`Quantité mise à ${q} : ${o.town} n’en recherche pas plus.`}
+ else if(!Number.isNaN(voulu)){const q=reste===null?voulu:voulu===null?reste:Math.min(voulu,reste);caseQ(l).value=q??'';if(voulu!==null&&q<voulu)mot=vend?`Quantité mise à ${q} : c’est tout ce qui reste à ce vendeur ${deVille(o.town)}.`:`Quantité mise à ${q} : ${o.town} n’en recherche pas plus.`}
  $('jo'+i).innerHTML=(C.length>1?`<label style="margin-top:8px">${vend?'Quel vendeur':'Quelle demande'} à ${esc(o.town)} ?<select id="jk${i}">${C.map(x=>`<option value="${x.id}"${x.id===o.id?' selected':''}>${esc(det(x))}, relevé ${when(age(x.date))}</option>`).join('')}</select></label>`:'')+(mot?`<p class="soft" style="margin-top:6px">${esc(mot)}</p>`:'')+`<label class="chk"><input type="checkbox" id="jc${i}"${coche?' checked':''}><span>Retirer aussi cette quantité ${vend?'de ce qui est en vente':'de ce qui est recherché'} à ${esc(o.town)} (${esc(det(o))})</span></label>`;
  const K=$('jk'+i);if(K)K.onchange=()=>{poseFace(i,C,C.find(x=>x.id===K.value));refait(l);$('jk'+i).focus()}};
 // Une quantité change ici : les autres marchés qui puisent au même endroit se recalculent.
@@ -455,7 +462,7 @@ $('finbtn').onclick=()=>{lots=paires();$('finl').innerHTML=lots.map(({r,x},i)=>{
  mettreD('find',iso(new Date()));$('find').max=$('find').value;$('finerr').textContent='';$('fin').hidden=false;$('fin').scrollIntoView({block:'nearest'})};
 $('finno').onclick=closeFin;
 $('finok').onclick=async()=>{const L=[],pris=new Map(),vers=r=>({id:r.id,ids:S.rows.filter(x=>same(x,r)).map(x=>x.id)});for(const li of $('finl').children){const i=+li.dataset.i,l=lots[i],r=l.r,f=k=>li.querySelector(`[data-f=${k}]`).value,q=num(f('qty')),p=num(f('price'));
-  {const autre=$('jv'+i).value,V=r.kind==='v'?r:l.o,reste=r.kind==='v'?r.qty:l.o?resteDe(l,l.o):autre?0:null;if(reste===0||reste!==null&&q>reste){$('finerr').textContent=manque1(V?(r.kind==='b'&&l.C.length>1?'Ce vendeur de ':'')+V.town:autre,r.prod,reste,!!V);$('finerr').scrollIntoView({block:'nearest'});return}}
+  {const autre=$('jv'+i).value,V=r.kind==='v'?r:l.o,reste=r.kind==='v'?r.qty:l.o?resteDe(l,l.o):autre?0:null;if(reste===0||reste!==null&&q>reste){$('finerr').textContent=manque1(V?(r.kind==='b'&&l.C.length>1?'Ce vendeur '+deVille(V.town):V.town):autre,r.prod,reste,!!V);$('finerr').scrollIntoView({block:'nearest'});return}}
   if(q!==null&&(!Number.isInteger(q)||q<1||q>1e6)||p!==null&&!(p<1e7)){$('finerr').textContent=r.prod+' à '+r.town+' : la quantité doit être un nombre entier et le prix un nombre, par exemple 5,50.';return}
   // Deux marchés peuvent puiser dans la même ligne : une fois vidée, on n'y touche plus.
   let o=l.o&&$('jc'+i)?.checked?l.o:null;if(o){const reste=pris.has(o.id)?pris.get(o.id):o.qty??1e9;if(reste<=0)o=null;else pris.set(o.id,q===null||o.qty===null?0:reste-q)}
