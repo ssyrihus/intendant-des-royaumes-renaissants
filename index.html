@@ -97,7 +97,8 @@ hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
 /* Aide */
 .aide h3{font-size:21px;margin:16px 0 2px}.aide li{position:relative;padding:4px 0 4px 20px}.aide li::before{content:'';position:absolute;left:4px;top:.85em;width:7px;height:7px;background:var(--wax);transform:rotate(45deg)}.aide li,.aide .soft{max-width:46em}
 /* Fond bleu des Royaumes, grille en losanges */
-body{background:#080e17 linear-gradient(#2a659c,#133e68 26%,#0f1f38 62%,#080e17) no-repeat}
+/* Le même bleu sur tous les onglets : le dégradé ne dépend plus de la longueur de la page et reste en place quand on fait défiler. */
+html{background:#080e17}body{background:none}body::before{content:'';position:fixed;top:0;left:0;right:0;height:max(100vh,1120px);z-index:-1;background:linear-gradient(#2a659c,#133e68 26%,#0f1f38 62%,#080e17)}@media(max-width:700px){body::before{height:max(100vh,800px)}}
 .hero{border-bottom-color:#080e17;box-shadow:inset 0 -60px 60px -40px #080e17b0}
 .pic{border-color:#080e17;outline-color:#5d7fa3;filter:none}.cap .pic{outline-color:#ffcc57}
 .town{color:#eaf1f8}.town span{color:#b4c8dc}.town em{color:#ffcc57}.town[aria-pressed=true] b{color:#ffe7ac}.grt{color:#ffcc57}.gr+.gr{border-left-color:#4a6c91}.pickc{color:#d6e2ee}
