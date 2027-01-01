@@ -302,7 +302,7 @@ const lignesJ=(L,ouvert)=>L.map((x,i)=>(i&&L[i-1].date===x.date?'':`<li class="g
 // Début du journal en cours : la clôture du précédent, ou le premier marché s'il est plus ancien.
 const debutJ=()=>[...S.log.filter(x=>!x.cahier).map(x=>x.date),...S.cah.slice(0,1).map(c=>c.fin)].sort()[0]||'';
 const drawLog=()=>{const L=S.log.filter(x=>!x.cahier),d=debutJ(),saisie=document.activeElement?.dataset?.jpv!==undefined;if(aProv&&!L.some(x=>x.id===aProv.id))aProv=null;$('jcours').open=ouverts.has('cours');
- $('jtit').textContent=d?'Journal commencé le '+jour(d):'Nouveau journal';$('jtot').innerHTML=somme(L);$('jclobtn').hidden=!L.length;if(!L.length)$('jbox').hidden=true;
+ $('jtit').textContent=d?'Journal commencé le '+jour(d):'Nouveau journal';$('jtot').innerHTML=somme(L);if(!L.length)$('jbox').hidden=true;$('jclobtn').hidden=!L.length||!$('jbox').hidden;
  $('jl').innerHTML=lignesJ(L,true)||none((d?'Rien pour l’instant.':'Il commencera avec votre premier marché terminé.')+' Cochez un marché dans « Relever un marché », puis cliquez sur « Marché terminé ».');
  if(saisie){const c=$('jl').querySelector('[data-jpv]');if(c){c.focus();c.setSelectionRange(c.value.length,c.value.length)}}
  $('jvieux').innerHTML=S.cah.length?'<h3 class="sect">Journaux clôturés</h3>'+S.cah.map((c,i)=>{const l=S.log.filter(x=>x.cahier===c.id);return`<details class="pli cah" data-cah="${c.id}"${ouverts.has(c.id)?' open':''}><summary>Journal commencé le ${jour(c.debut)}<small>clôturé le ${jour(c.fin)}, ${l.length} marché${l.length>1?'s':''}</small></summary>${somme(l)}<ul>${lignesJ(l,false)||none('Aucun marché.')}</ul>${aEffacer===c.id?`<div class="box"><p><b>Effacer ce journal pour de bon ?</b></p><p class="soft">${l.length>1?'Ses '+l.length+' marchés disparaîtront':'Son contenu disparaîtra'} aussi, pour tous les joueurs. On ne pourra pas revenir en arrière.</p><p class="acts"><button type="button" class="btn" data-effok="${c.id}">Oui, effacer</button> <button type="button" class="btn lt" data-effno="1">Annuler</button></p></div>`:`<p class="acts">${i?'':`<button type="button" class="btn lt" data-rouv="${c.id}">Rouvrir ce journal</button> `}<button type="button" class="btn lt" data-eff="${c.id}">Effacer ce journal</button></p>`}</details>`}).join(''):''};
@@ -683,11 +683,11 @@ $('gone').onclick=async()=>{const C=coches(),ids=S.rows.filter(r=>C.some(k=>same
  const set=v=>act(async()=>{for(let i=0;i<ids.length;i+=100)await change(db.from('releves').update({supprime_le:v}).in('id',ids.slice(i,i+100)))});
  if(await set(new Date().toISOString())){if(ids.includes(editing))reset();cks.clear();closeFin();drawEntry();toast(n+(n>1?' produits retirés, mis':' produit retiré, mis')+' à la corbeille.',()=>set(null))}};
 $('p-journal').addEventListener('toggle',e=>{const k=e.target.id==='jcours'?'cours':e.target.dataset?.cah;if(k)e.target.open?ouverts.add(k):ouverts.delete(k)},true);
-$('jclo').onclick=()=>{const a=iso(new Date());mettreD('cdeb',debutJ()||a);mettreD('cfin',a);$('cdeb').max=$('cfin').max=jeu(a);$('cerr').textContent='';$('jbox').hidden=false;$('jbox').scrollIntoView({block:'nearest'})};
-$('cno').onclick=()=>{$('jbox').hidden=true};
+$('jclo').onclick=()=>{const a=iso(new Date());mettreD('cdeb',debutJ()||a);mettreD('cfin',a);$('cdeb').max=$('cfin').max=jeu(a);$('cerr').textContent='';$('jbox').hidden=false;$('jclobtn').hidden=true;$('cdeb').focus({preventScroll:true});$('jbox').scrollIntoView({block:'nearest'})};
+$('cno').onclick=()=>{$('jbox').hidden=true;drawLog();$('jclo').focus()};
 const rouvre=id=>act(async()=>{ok(await db.rpc('rouvrir',{lequel:id}))});
 $('cok').onclick=async()=>{const du=lireD('cdeb'),au=lireD('cfin');$('cerr').textContent=!du||!au?'Indiquez les deux dates.':vieux(du)||vieux(au)?VIEUX:au<du?'La clôture ne peut pas être avant le début.':au>iso(new Date())?'La date est dans le futur.':'';if($('cerr').textContent)return;
- let id;$('cok').disabled=true;const k=await act(async()=>{id=ok(await db.rpc('cloturer',{du,au}))});$('cok').disabled=false;if(k){$('jbox').hidden=true;toast('Journal clôturé. Un nouveau journal commence.',()=>rouvre(id))}};
+ let id;$('cok').disabled=true;const k=await act(async()=>{id=ok(await db.rpc('cloturer',{du,au}))});$('cok').disabled=false;if(k){$('jbox').hidden=true;drawLog();toast('Journal clôturé. Un nouveau journal commence.',()=>rouvre(id))}};
 $('jvieux').addEventListener('click',async e=>{const b=e.target.closest('button'),d=b?.dataset;if(!d)return;
  if(d.eff){aEffacer=d.eff;drawLog();$('jvieux').querySelector('[data-effno]')?.focus()}
  else if(d.effno){aEffacer=null;drawLog()}
