@@ -10,10 +10,10 @@
 
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-:root{--ink:#24170c;--soft:#5c4326;--rule:#8d6b3c;--pale:#f0dfb8;--wax:#7a1a14;--blue:#1d3f63;--red:#8a2016;--green:#33521f}
+:root{--ink:#24170c;--soft:#5c4326;--rule:#8d6b3c;--pale:#f0dfb8;--wax:#7a1a14;--blue:#1d3f63;--red:#8a2016;--green:#33521f;--or:#966400}
 body{margin:0;color-scheme:light;background:#23140a linear-gradient(#5a3a20,#3b2413 45%,#23140a) no-repeat;min-height:100vh;color:var(--ink);font:19px/1.45 var(--f1),Georgia,serif;overflow-x:clip}
 h1,h2{font-family:Gothique,"Old English Text MT",serif;font-weight:400;line-height:1.05;margin:0}
-h1 a{color:inherit;text-decoration:none;cursor:pointer}h1 a:hover{color:#7a2418}h1{font-size:clamp(29px,4.4vw,50px);display:inline-block;width:max-content;max-width:100%;color:var(--ink);background:linear-gradient(#e6d2a4,#d9c08a);padding:.28em .6em .34em;border:1px solid #3a2410;outline:1px solid #8d6b3c;outline-offset:-6px;box-shadow:0 4px 14px #0009,inset 0 0 22px #6b431766}h2{font-size:42px}#tname{font-family:var(--f1),serif;font-size:38px}
+h1 a{color:inherit;text-decoration:none;cursor:pointer}h1 a:hover{color:var(--or)}h1{font-size:clamp(29px,4.4vw,50px);display:inline-block;width:max-content;max-width:100%;color:var(--ink);background:linear-gradient(#e6d2a4,#d9c08a);padding:.28em .6em .34em;border:1px solid #3a2410;outline:1px solid #8d6b3c;outline-offset:-6px;box-shadow:0 4px 14px #0009,inset 0 0 22px #6b431766}h2{font-size:42px}#tname{font-family:var(--f1),serif;font-size:38px}
 p{margin:0}b{font-weight:400;font-size:1.06em}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px}button:disabled{opacity:.6}
@@ -44,8 +44,8 @@ ul{list-style:none;margin:0;padding:0}
 .line small,.deal small{font:16px/1.35 var(--f2),serif;color:var(--soft);display:block}
 .gain+p{font-size:21px;margin-top:4px}.pr{font:600 22px var(--f2),serif;text-align:right;white-space:nowrap}
 .btn{border:1px solid #3d0b07;background:var(--wax);color:#f9e6c0;padding:7px 18px;box-shadow:inset 0 0 0 2px #7a1a14,inset 0 0 0 3px #c0803f}
-.btn:hover{background:#651410}
-.btn.lt{background:none;color:var(--ink);border:1px solid var(--rule);box-shadow:none;padding:6px 12px}.btn.lt:hover{background:#c9a96a66}
+.rappel{border-left:4px solid #c08a2a;background:#fbf1d680;padding:8px 14px;margin:0 0 14px}.btn:hover{background:#651410;color:#ffcc57}
+.btn.lt{background:none;color:var(--ink);border:1px solid var(--rule);box-shadow:none;padding:6px 12px}.btn.lt:hover{background:#c9a96a66;color:var(--ink);border-color:var(--or)}
 .old{color:var(--red)}.mid{color:#6d4300}.new{color:var(--green)}.line small span,.deal small.old,.deal small.mid,.deal small.new{font-weight:600}
 .deal small.new{color:var(--green)}.deal small.mid{color:#6d4300}.deal small.old{color:var(--red)}
 form,.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;align-items:end}
@@ -73,7 +73,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
 .czoom{position:absolute;right:10px;top:10px;display:grid;gap:6px;justify-items:end}.czoom button{min-width:44px;border:1px solid #3a2410;background:#ecd9ae;font-size:24px;line-height:1;padding:4px 10px}#ctout{font-size:17px}
 #chors{margin-bottom:14px}
 .cb .vlist li:not(.gh):not(.tete){padding-left:28px}.cb .vlist li.gh{font-weight:600;cursor:default;padding:10px 12px 4px;border-bottom:0}.cb .vlist li.gh:hover{background:none}
-.pli{border-top:1px solid var(--rule);padding:4px 0}.pli:last-child{border-bottom:1px solid var(--rule)}.pli summary{font-size:25px;line-height:1.3;padding:12px 0;cursor:pointer}.pli summary::marker{color:var(--wax)}.pli[open]{padding-bottom:22px}.pli summary:hover{color:var(--wax)}
+.pli{border-top:1px solid var(--rule);padding:4px 0}.pli:last-child{border-bottom:1px solid var(--rule)}.pli summary{font-size:25px;line-height:1.3;padding:12px 0;cursor:pointer}.pli summary::marker{color:var(--wax)}.pli[open]{padding-bottom:22px}.pli summary:hover,.pli summary:hover::marker{color:var(--or)}
 #ceff{position:absolute;left:10px;top:10px;border:1px solid #3a2410;background:#ecd9ae;font-size:17px;line-height:1;padding:4px 12px}#chint{min-height:2.9em}
 .cote path{fill:none;stroke:#2f4a4a;stroke-linejoin:round}.cote .e3{stroke-width:18;opacity:.13}.cote .e2{stroke-width:9;opacity:.2}.cote .e1{fill:#e4d0a0;stroke:#4a3216;stroke-width:1.6}
 .eau,.eau2{fill:none;stroke:#5f7f80;stroke-width:4.2;stroke-linecap:round}.eau2{stroke:#a5b7a6;stroke-width:2}
@@ -92,7 +92,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
 .pli.cah{border:1px solid var(--ink);background:#fbf1d680;padding:2px 18px;margin-top:14px}.cah[open]{padding-bottom:16px}.cah summary small{display:block;font:17px var(--f2),serif;color:var(--soft);padding-left:22px}
 *{scrollbar-width:thin;scrollbar-color:#d9a94a #0f1f38}.vlist,#plist,#letter{scrollbar-color:#8d6b3c #ecd9ae}
 /* Villes repliables dans « Relever un marché » */
-.vp{border-top:1px solid var(--rule)}.gc+.vp{border-top:0}.vp summary{font:21px/1.3 var(--f1),serif;padding:12px 0 10px 14px;cursor:pointer}.vp summary::marker{color:var(--wax)}.vp summary:hover{color:var(--wax)}.vp summary>small:last-child{font:17px var(--f2),serif;color:var(--soft);margin-left:12px}.vp .dw{color:var(--soft)}
+.vp{border-top:1px solid var(--rule)}.gc+.vp{border-top:0}.vp summary{font:21px/1.3 var(--f1),serif;padding:12px 0 10px 14px;cursor:pointer}.vp summary::marker{color:var(--wax)}.vp summary:hover,.vp summary:hover::marker{color:var(--or)}.vp summary>small:last-child{font:17px var(--f2),serif;color:var(--soft);margin-left:12px}.vp .dw{color:var(--soft)}
 @media(max-width:640px){.vp summary{padding-left:4px}.vp summary>small:last-child{display:block;margin-left:20px}}
 /* Provisions : deux colonnes, pour lire les choix en entier. */
 [data-repas]{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
@@ -105,7 +105,7 @@ html{background:#010204}body{background:none}body::before{content:'';position:fi
 .pic{border-color:#080e17;outline-color:#5d7fa3;filter:none}.cap .pic{outline-color:#ffcc57}
 .town{color:#eaf1f8}.town span{color:#b4c8dc}.town em{color:#ffcc57}.town .res{display:block;color:#a9d8a0;font-weight:600}.town[aria-pressed=true] b{color:#ffe7ac}.grt{color:#ffcc57}.gr+.gr{border-left-color:#4a6c91}.pickc{color:#d6e2ee;flex-wrap:wrap}.fres{display:flex;flex-wrap:wrap;gap:8px;margin-left:14px}.fres button{min-height:44px;padding:6px 14px;border:1px solid #5d7fa3;background:#0d1b2ecc;color:#eaf1f8;font:19px var(--f2),serif;cursor:pointer}.fres button:hover{border-color:#ffcc57}.fres button[aria-pressed=true]{background:#e6d2a4;color:#24170c;border-color:#ffcc57;font-weight:600}.fres small{font-size:16px;opacity:.85}.vide{color:#d6e2ee;font-size:20px;padding:14px 0}
 nav{border-block:1px solid #ffcc5788;background-color:#133e68;box-shadow:0 6px 16px #0009}
-nav button{color:#e4edf6;text-shadow:0 1px 3px #000,0 0 6px #0b1a2e}nav button[aria-current=page]{border-color:#ffcc57;color:#ffe7ac;background:#080e1799}nav button:hover{background:#080e1766}
+nav button{color:#e4edf6;text-shadow:0 1px 3px #000,0 0 6px #0b1a2e}nav button[aria-current=page]{border-color:#ffcc57;color:#ffe7ac;background:#080e1799}nav button:hover{background:#080e1766;color:#ffcc57}
 .cred{color:#9db3ca}.sheet{box-shadow:inset 0 0 70px #6b431799,inset 0 0 8px #4a2c0f99,0 10px 30px #000b}
 nav{background-image:linear-gradient(#0009,#0000 35%,#0000 65%,#0009),repeating-linear-gradient(45deg,#050b14bb 0 3px,#7fa6cc55 3px 4px,#0000 4px 20px),repeating-linear-gradient(-45deg,#050b14bb 0 3px,#7fa6cc55 3px 4px,#0000 4px 20px),linear-gradient(#1c5185,#102f50)}
 /* Téléphone : bandeau réduit, et liste des villes seulement sur la page Villes. */
@@ -137,7 +137,7 @@ nav{background-image:linear-gradient(#0009,#0000 35%,#0000 65%,#0009),repeating-
 <div id="fin" class="box" hidden><h3>Noter dans le journal</h3><p class="soft">Corrigez la quantité ou le prix s’ils ont changé, et dites avec quelle ville le marché s’est fait. S’il n’est fait qu’en partie, le reste demeure dans le carnet.</p><ul id="finl"></ul><label style="max-width:240px;margin-top:12px">Date<input type="date" id="find"></label><p id="finerr" class="old" role="alert"></p><p class="acts"><button type="button" class="btn" id="finok">Noter dans le journal</button> <button type="button" class="btn lt" id="finno">Annuler</button></p></div></section>
 <section id="p-affaires" class="sheet" hidden><div class="hd"><div><h2>Bonnes affaires</h2><p class="soft">Ce que vous pouvez acheter dans une ville et revendre plus cher à une autre qui le recherche.</p></div></div>
 <div class="f"><div class="cb"><label for="destv">Revendre à</label><input id="destv" maxlength="60" autocomplete="off" spellcheck="false" placeholder="toutes les villes" role="combobox" aria-expanded="false" aria-controls="dlist" aria-autocomplete="list"><ul id="dlist" class="vlist" role="listbox" aria-label="Villes" hidden></ul><input type="hidden" id="dest"></div><label>Écus à investir<input id="budget" inputmode="decimal" placeholder="sans limite"></label><label>Montrer d’abord<select id="tri"><option value="t">Le plus gros bénéfice</option><option value="j">Le meilleur bénéfice par jour de marche</option></select></label></div>
-<h3 class="sect">Où gagner des écus</h3><div id="deals"></div><p class="soft" style="margin-top:12px">Chaque ligne est calculée séparément : deux affaires peuvent compter sur le même stock ou les mêmes écus. Le calcul est simple : la revente, moins l’achat. La nourriture du voyage n’est pas comptée ici, elle se prépare dans « Routes ». Entre parenthèses : les jours de marche depuis Saint-Lizier.</p></section>
+<h3 class="sect">Où gagner des écus</h3><p class="rappel"><b>Nourriture non comptée :</b> avant de partir, vérifiez votre vrai bénéfice dans « Routes ».</p><div id="deals"></div><p class="soft" style="margin-top:12px">Chaque ligne est calculée séparément : deux affaires peuvent compter sur le même stock ou les mêmes écus. Le calcul est simple : la revente, moins l’achat. La nourriture du voyage n’est pas comptée ici, elle se prépare dans « Routes ». Entre parenthèses : les jours de marche depuis Saint-Lizier.</p></section>
 <section id="p-journal" class="sheet" hidden><div class="hd"><div><h2>Journal</h2><p class="soft">Les marchés terminés : quelle ville a acheté, laquelle a vendu, et à quel prix.</p></div></div><details class="pli cah" id="jcours"><summary id="jtit"></summary><div id="jtot"></div><ul id="jl"></ul><p id="jclobtn" class="acts" hidden><button type="button" class="btn" id="jclo">Clôturer ce journal</button></p>
 <div id="jbox" class="box" hidden><h3>Clôturer ce journal</h3><p class="soft">Il sera rangé plus bas avec tous ses marchés, et un nouveau journal vide commencera.</p><div class="f"><label>Commencé le<input type="date" id="cdeb"></label><label>Clôturé le<input type="date" id="cfin"></label></div><p id="cerr" class="old" role="alert"></p><p class="acts"><button type="button" class="btn" id="cok">Clôturer</button> <button type="button" class="btn lt" id="cno">Annuler</button></p></div></details>
 <div id="jvieux"></div></section>
@@ -536,7 +536,7 @@ const draw=()=>{dateJour();const ts=towns();drawTowns(ts);if(!ts.some(t=>norm(t.
  drawRoutes();
  drawDeals();drawEntry();drawLog();drawAccount()};
 const PG=[['villes','Villes'],['routes','Routes'],['releve','Relever un marché'],['affaires','Bonnes affaires'],['journal','Journal'],['courrier','Courrier'],['compte','Compte'],['aide','Aide']];
-const go=(p,push=true)=>{if(p==='ajout'){p='routes';$('d-villes').open=true}const avant=page;page=PG.some(x=>x[0]===p)?p:'villes';$('app').dataset.page=page;if(page!==avant){if(avant==='releve')abandon();if(avant==='routes'){if(redit)rreset();if($('nt').readOnly)treset()}if(tsur())treset()}if(page!==avant&&matchMedia('(max-width:700px)').matches)scrollTo(0,0);PG.forEach(([k])=>$('p-'+k).hidden=k!==page);$('nav').innerHTML=PG.map(([k,n])=>`<button data-page="${k}"${k===page?' aria-current="page"':''}>${n}</button>`).join('');if(push&&location.hash!=='#'+page)location.hash=page};
+const go=(p,push=true)=>{if(p==='ajout'){p='routes';$('d-villes').open=true}const avant=page;page=PG.some(x=>x[0]===p)?p:'routes';$('app').dataset.page=page;if(page!==avant){if(avant==='releve')abandon();if(avant==='routes'){if(redit)rreset();if($('nt').readOnly)treset()}if(tsur())treset()}if(page!==avant&&matchMedia('(max-width:700px)').matches)scrollTo(0,0);PG.forEach(([k])=>$('p-'+k).hidden=k!==page);$('nav').innerHTML=PG.map(([k,n])=>`<button data-page="${k}"${k===page?' aria-current="page"':''}>${n}</button>`).join('');if(push&&location.hash!=='#'+page)location.hash=page};
 let editing=null,retour='',doute=null;
 const reset=()=>{if(editing!==null)dateLibre=true;editing=null;dateJour();retour='';$('add').textContent='Ajouter';$('addno').hidden=true;$('addvide').hidden=false;$('err').textContent='';for(const i of['prod','price','qty'])$(i).value=''};
 // Une modification abandonnée ne doit jamais rester en attente : le relevé suivant remplacerait l'ancien.
@@ -733,12 +733,14 @@ $('twrite').onclick=()=>{write($('tname').textContent);go('courrier')};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('letter').value);toast('Courrier copié.')}catch{$('letter').select();toast('Copie refusée : le texte est sélectionné, faites Ctrl+C.')}};
 addEventListener('hashchange',()=>{if(!me)return;go(location.hash.slice(1),false);if(page==='courrier'&&!$('letter').value)write(HOME)});
 const gate=(t,btn=false)=>{$('app').hidden=true;$('gate').hidden=false;$('auth').hidden=!!t;$('load').hidden=!t;$('lmsg').textContent=t||'';$('lbtn').hidden=!btn};
+// À l’ouverture du site : « Routes ». Un simple rechargement garde l’onglet en cours.
+let neuf=!['reload','back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type);
 const open=async()=>{gate('Ouverture du carnet…');try{
  const{data:{session},error}=await db.auth.getSession();if(error)throw error;if(!session){me=null;gate('');return}
  const m=ok(await db.from('membres').select('pseudo,statut,proprietaire').eq('user_id',session.user.id).maybeSingle());
  if(!m){gate('Ce compte n’est pas rattaché au carnet. Déconnectez-vous, puis inscrivez-vous.',true);return}
  if(m.statut!=='accepte'){gate(m.statut==='attente'?'Bienvenue '+m.pseudo+'. Votre inscription est faite : le propriétaire du carnet doit maintenant vous accepter.':'L’accès au carnet ne vous est pas ouvert.',true);return}
- me=m;await db.rpc('purger_corbeille');await load();draw();$('gate').hidden=true;$('app').hidden=false;go(location.hash.slice(1),false);if(page==='courrier')write(HOME);
+ me=m;await db.rpc('purger_corbeille');await load();draw();$('gate').hidden=true;$('app').hidden=false;if(neuf){neuf=false;if(location.hash)history.replaceState(null,'','#routes')}go(location.hash.slice(1),false);if(page==='courrier')write(HOME);
 }catch(e){gate(say(e),true)}};
 // Supabase exige une adresse par compte : on en fabrique une interne à partir du pseudo. Aucun message n'y est envoyé.
 const address=ps=>{const n=fold(ps).replace(/’/g,"'");return /^[a-z0-9 '_-]{2,30}$/.test(n)?[...n].map(c=>c.charCodeAt(0).toString(16)).join('')+'@ssyrihus.github.io':''};
